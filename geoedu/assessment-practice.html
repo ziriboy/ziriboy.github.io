@@ -1004,7 +1004,7 @@ function renderEx(kind){
   let body=`<div class="qbox">${x.item()}${x.src?`<div class="qsrc">${esc(x.src)}</div>`:""}</div>`;
   if(kind==="mc"){
     const mk=(g,i)=>revMarks.has(g+i)?" done":"";
-    const side=`<aside class="revr"><div class="revp"><h3>A. 문항 구성</h3><ol class="anq">${REV_Q.map(([l,q],i)=>`<li class="rck${mk("q",i)}" data-rck="q${i}"><span class="anl">${l}</span> ${esc(q)}</li>`).join("")}</ol></div><div class="revp"><h3>B. 선택지 작성 요령</h3><ol class="rulel">${REV_R.map(([n,t],i)=>`<li class="rck${mk("r",i)}" data-rck="r${i}"><span class="rn">${n}</span> ${esc(t)}</li>`).join("")}</ol></div></aside>`;
+    const side=`<aside class="revr"><div class="revp"><h3>문항 검토 기준</h3><ol class="anq">${REV_Q.map(([l,q],i)=>`<li class="rck${mk("q",i)}" data-rck="q${i}"><span class="anl">${l}</span> ${esc(q)}</li>`).join("")}</ol></div></aside>`;
     body=`<div class="revgrid"><div class="revl">${body}${x.key?`<details class="more"><summary>정답과 해설</summary><div class="panel"><p class="keyline">정답 <b>${esc(x.key)}</b></p>${whyTable(x.why)}</div>${x.rub?panel("채점 기준",x.rub,"rubp"):""}</details>`:""}</div>${side}</div>`;
   }
   else body+=panel("답안 안내",x.guide())+panel("채점 기준",x.rub,"rubp")+(x.note?`<p class="small muted">${esc(x.note)}</p>`:"");
@@ -1028,7 +1028,7 @@ function renderMcGuide(){
   $("#mcGuide").innerHTML=`<h2>선택형 문항 검토 기준</h2><div class="revp"><h3>A. 문항 구성</h3>${tbl(AN_Q,"검토 기준")}</div><div class="revp"><h3>B. 선택지 작성 요령</h3>${tbl(MC_RULES.map(([l,t],i)=>[(i+1)+". "+l,t]),"작성 원칙")}</div>`;
 }
 /* 문항 검토 옆 칸에는 짧은 물음만(긴 설명은 출제 연습의 선택지 작성 요령) */
-const REV_Q=[["평가 목표","무엇을, 왜 평가하는가?"],["사고 과정과 난도","의도한 사고가 필요하고, 무관한 요인으로 어렵지 않은가?"],["발문과 자료","묻는 것이 명확하고, 자료를 실제로 활용하게 하는가?"],["정답의 명확성","정답이 하나로 정해지는가?"],["오답의 적절성","오답이 실제 혼동을 반영하는가?"]];
+const REV_Q=[["평가 목표","무엇을, 왜 평가하는가?"],["사고 과정과 난도","의도한 사고가 필요하고, 무관한 요인으로 어렵지 않은가?"],["발문과 자료","묻는 것이 명확하고, 자료를 실제로 활용하게 하는가?"],["정답의 명확성","정답이 하나로 정해지는가?"],["오답의 적절성","오답이 학생들이 흔히 헷갈리는 내용인가?"]];
 const REV_R=[["하나의 판단","선택지마다 판단이 하나인가?"],["진술의 정확성","사실, 수치, 용어가 정확한가?"],["간결하고 명확한 진술","짧고 분명하게 썼는가?"],["불필요한 단서 배제","정답이나 오답을 드러내는 단서는 없는가?"]];
 $("#mcExBody").addEventListener("click",e=>{const li=e.target.closest("[data-rck]");if(!li)return;const id=li.dataset.rck;revMarks.has(id)?revMarks.delete(id):revMarks.add(id);li.classList.toggle("done",revMarks.has(id));});
 
@@ -1442,7 +1442,7 @@ $("#mcDev").addEventListener("input",e=>{if(!e.target.hasAttribute("data-mtext")
 
 
 /* ===== state ===== */
-function fresh(){return {v:23,type:"base",step:{base:"good",mc:"guide",cr:"guide"},exMc:0,exCr:0,sc:{cur:"pe"},rb:null,crd:freshCrd(),mcd:freshMcd()};}
+function fresh(){return {v:23,type:"mc",step:{base:"good",mc:"guide",cr:"guide"},exMc:0,exCr:0,sc:{cur:"pe"},rb:null,crd:freshCrd(),mcd:freshMcd()};}
 let S;
 try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null;}catch(e){S=null;}
 if(!S||S.v!==23)S=fresh();
@@ -1451,7 +1451,7 @@ let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},250);}
 
 /* ===== nav ===== */
-const TYPES=[["base","좋은 지리평가"],["mc","선택형"],["cr","서술형"],["pf","수행형"]];
+const TYPES=[["mc","선택형"],["cr","서술형"],["pf","수행형"],["base","좋은 지리평가"]];
 const STEPS={base:[["good","좋은 문항의 조건"],["form","형식 고르기"]],mc:[["guide","검토 기준"],["ex","문항 검토"],["dev","출제 연습"]],cr:[["guide","출제·채점 가이드라인"],["ex","문항 검토"],["score","채점 연습"],["rub","채점 기준 만들기"]],pf:[["guide","수행형 평가란"],["ex","예시 검토"],["score","채점 연습"],["rub","채점 기준 만들기"]]};
 function renderNav(){
   $("#typeSeg").innerHTML=TYPES.map(([k,l])=>`<button type="button" data-type="${k}" aria-pressed="${S.type===k}">${l}</button>`).join("");
@@ -1459,7 +1459,7 @@ function renderNav(){
   $("#steps").innerHTML=list.map(([k,l],i)=>`<button type="button" class="stepb" data-step="${k}" data-state="${i===ci?"current":i<ci?"done":"todo"}"><span class="bar"></span><span class="lbl">${i+1} ${l}</span></button>`).join("");
 }
 function rerender(){
-  if(!S.step)S.step={};if(!STEPS[S.type])S.type="base";Object.keys(STEPS).forEach(t=>{if(!STEPS[t].some(s=>s[0]===S.step[t]))S.step[t]=STEPS[t][0][0];});
+  if(!S.step)S.step={};if(!STEPS[S.type])S.type="mc";Object.keys(STEPS).forEach(t=>{if(!STEPS[t].some(s=>s[0]===S.step[t]))S.step[t]=STEPS[t][0][0];});
   renderNav();const id=`${S.type}-${S.step[S.type]}`;
   document.querySelectorAll(".view").forEach(v=>{v.hidden=v.id!=="v-"+id;});
   if(id==="mc-guide")renderMcGuide();
