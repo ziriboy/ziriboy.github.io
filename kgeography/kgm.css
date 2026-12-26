@@ -2,7 +2,7 @@
 /* 사이트 공통 보정 */
 .kgm{max-width:none!important}
 .kgm .act{margin:16px 0!important}.kgm .ana{margin:14px 0!important}.kgm dl.gl{margin:14px 0!important}
-.kgm .ph,.kgm .doc,.kgm .pair,.kgm .trio,.kgm .quad{margin:14px 0 16px!important}
+.kgm .ph,.kgm .doc,.kgm .pair,.kgm .trio,.kgm .quad{margin:14px auto 16px!important}
 .kgm figure.imageblock img{border-radius:8px}
 .kgm .ana p:last-child{margin:0!important}
 .kgm .st.nost{counter-increment:none}
@@ -37,3 +37,9 @@
 .kgm .deep,.kgm .deep .g4{background:none}.kgm .deep{border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0;margin:36px 0 0}.kgm .deep>.dl{color:var(--mid);font-size:13px!important;letter-spacing:0;font-weight:600}.kgm .deep>.dt{font-size:16px!important}.kgm .deep dl.gl{background:var(--c-w)}
 .kgm .pos .read{background:none}.kgm .data{border-style:solid;border-color:var(--line)}.kgm .tg{background:none;padding:0;font-weight:500}
 .kgm .ov.fin{border-bottom:0;border-top:1.5px solid var(--c);margin:0 0 20px}
+/* 이미지: 폭에 맞추고, 너무 큰 것은 줄여 가운데 (2026-12-26) */
+.kgm .ph.mid,.kgm .doc{max-width:none}.kgm .doc:has(img[alt^="예시"]),.kgm .doc:has(img[alt^="쓱"]){max-width:600px}.kgm .ph:has(img[alt^="배달 플랫폼(쿠팡"]),.kgm .ph:has(img[alt^="시군구별 외국인 주민 수와 남녀"]){max-width:680px}
+.kgm .tomap{display:flex;flex-direction:column;margin:0 0 12px}.kgm .tomap>div{flex:none!important;width:100%}.kgm .tomap>.ph{order:2;max-width:var(--mw)!important;margin:14px auto 0!important}
+/* 절 구분을 뚜렷하게 */
+.kgm .sec{margin:0 0 120px}.kgm .sh,.kgm .sec.actsec .sh{border-top-width:2px!important;padding:18px 0 0!important;margin:0 0 10px!important}.kgm .sh h2,.kgm .actsec .sh h2{font-size:24px!important}.kgm .ov{margin:0 0 72px}.kgm .ov.fin{border-top-width:2px;padding-top:8px;margin:0 0 20px}
+@media(max-width:620px){.kgm .sec{margin:0 0 84px}.kgm .sh h2,.kgm .actsec .sh h2{font-size:20.5px!important}.kgm .ov{margin:0 0 52px}}
