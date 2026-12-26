@@ -10,3 +10,14 @@
 .kgm ol.nm{counter-reset:nm;margin:8px 0 10px!important}.kgm ol.nm li{counter-increment:nm;position:relative;padding-left:20px!important;margin:0 0 4px!important}.kgm ol.nm li:before{content:counter(nm) "."!important;display:block!important;position:absolute;left:0;font-weight:700;color:var(--c)}
 .kgm .cap2{font-size:12px!important;color:var(--mid);margin:8px 0 0!important}
 .kgm .st p[data-ke-size]{letter-spacing:inherit}
+/* 글자 크기: 본문 15px (2026-12-26) */
+.kgm{font-size:15px!important}
+.kgm .ov{font-size:14.5px!important}.kgm .ov .r{grid-template-columns:94px 1fr}.kgm .ov ol.qs li{grid-template-columns:22px 178px 1fr}
+.kgm .lab,.kgm .ov .r>.lab,.kgm .sh .lab,.kgm .ov ol.qs .t,.kgm .ov ol li .n{font-size:13.5px!important}.kgm .sh .lab b{font-size:13px}
+.kgm .ov .kw span{font-size:13.5px}
+.kgm h1.ttl{font-size:30px!important}.kgm .sh h2,.kgm .actsec .sh h2{font-size:22px!important}.kgm .st>h3{font-size:16px!important}.kgm .st>h3:before{font-size:13px}
+.kgm table.t,.kgm table.t td,.kgm table.t td.k{font-size:14.5px!important}.kgm table.t th{font-size:13.5px!important}
+.kgm dl.gl{font-size:14px!important}.kgm .act .q{font-size:15px}.kgm .act .q:before,.kgm .ana .k,.kgm .data,.kgm .data .k,.kgm .data a,.kgm .tg,.kgm .bridge{font-size:13px!important}
+.kgm figure.imageblock figcaption,.kgm p.cap,.kgm .cap2,.kgm .aside{font-size:13.5px!important}
+.kgm .pos h4{font-size:15px!important}.kgm .pos h4 span{font-size:13.5px}.kgm .go{font-size:14px}
+@media(max-width:620px){.kgm h1.ttl{font-size:24px!important}.kgm .hd .lab,.kgm .hd .lab span{font-size:12.5px!important}.kgm .hd .lab{gap:10px}.kgm .hd .lab span:last-child{white-space:nowrap;flex:none}.kgm .sh h2,.kgm .actsec .sh h2{font-size:19.5px!important}.kgm .ov .r{grid-template-columns:1fr!important}.kgm .ov ol.qs li{grid-template-columns:22px 1fr!important}}
