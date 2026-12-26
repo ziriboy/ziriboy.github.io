@@ -4,7 +4,7 @@
 <meta name="description" content="고등학교 한국지리 탐구 40차시 수업 자료">
 <meta property="og:title" content="한국지리 탐구"><meta property="og:description" content="고등학교 한국지리 탐구 40차시 수업 자료"><meta property="og:image" content="https://ziriboy.github.io/kgeography/img/u4.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="kgm.css?v=20261226192120">
+<link rel="stylesheet" href="kgm.css?v=20261226192526">
 <style>
 :root{color-scheme:light;--ink:#1b1f27;--ink2:#373b43;--mid:#666c76;--line:#e0e4e9;--c:#1f4f8f;--d:#163a6b;--l:#d5e1f0;--w:#f2f6fb;--a:#d0661f}
 *{box-sizing:border-box;min-width:0}
@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible,g:focus-visible{outline:2px solid var(--a);
 .z-fl{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 20px}
 .z-fl button{min-height:34px;padding:0 8.5px;border:1px solid var(--l);background:#fff;border-radius:99px;font-size:13px;font-weight:600;color:var(--mid)}
 .z-fl button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
-.z-pk{background:#fff;border-radius:12px;overflow:hidden}
+.z-pk{position:relative;background:#fff;border-radius:12px;overflow:hidden}
 .z-pk img{background:#e9eef4;display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .z-pk div{padding:18px 20px 20px}.z-pk p{margin:0}.z-pk .n{color:var(--c);font-weight:700}
 .z-pk h2{margin:4px 0 12px;font-size:19px;line-height:1.42;color:var(--ink);letter-spacing:-.03em}
@@ -56,11 +56,11 @@ a:focus-visible,button:focus-visible,g:focus-visible{outline:2px solid var(--a);
 .z-gr h2{margin:0;padding:13px 0;font-size:17px;color:var(--ink);letter-spacing:-.03em;border-top:1.5px solid var(--c)}
 .z-gr h2 small{display:block;font-size:12.5px;font-weight:500;color:var(--mid);letter-spacing:0}
 .z-gr>div{border-top:1.5px solid var(--c)}
-.z-rw{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) 74px;gap:0 14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.z-rw{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr);gap:0 14px;padding:13px 0;position:relative;border-bottom:1px solid var(--line);align-items:start}
 .z-rw h3{margin:0;font-size:15px;line-height:1.45;color:var(--ink);letter-spacing:-.02em}.z-rw .no{font-size:14px;line-height:22px}
 .z-rw p{margin:1px 0 0}.z-rw .k{font-size:12.5px;color:var(--mid)}.z-rw .ap a{display:inline-block;margin:6px 12px 0 0;color:var(--a);font-weight:600}.z-rw .ap a:hover{text-decoration:underline}
-.z-rw .to{color:var(--c);font-weight:700;text-align:right;white-space:nowrap;padding:1px 0}.z-rw .to:hover{text-decoration:underline}.z-rw .dv{color:var(--mid);text-align:right}
-@media(max-width:760px){.z-gr{grid-template-columns:1fr}.z-gr>div{border:0}.z-rw{grid-template-columns:38px minmax(0,1fr) 66px}.z-rw .k{grid-column:2;grid-row:2;margin-top:4px}}
+.z-lk::after{content:"";position:absolute;inset:0;border-radius:inherit}.z-rw:has(.z-lk):hover{background:var(--w,#f2f6fb)}.z-rw:hover .z-lk,.z-pk:hover .z-lk{color:var(--c);text-decoration:underline;text-underline-offset:3px}.z-lk:focus-visible{outline:0}.z-lk:focus-visible::after{outline:2px solid var(--c);outline-offset:-2px}.z-rw .ap a{position:relative;z-index:1}.z-dv{font-size:12px;font-weight:500;color:var(--mid);background:#eef0f3;border-radius:99px;padding:1px 8px;margin-left:8px;letter-spacing:0;vertical-align:1px}
+@media(max-width:760px){.z-gr{grid-template-columns:1fr}.z-gr>div{border:0}.z-rw{grid-template-columns:38px minmax(0,1fr)}.z-rw .k{grid-column:2;grid-row:2;margin-top:4px}}
 /* 자료실 */
 .z-ap2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}.z-ap2 a{display:grid;grid-template-columns:62px 1fr;padding:9px 0;border-bottom:1px solid var(--line)}.z-ap2 a:hover{color:var(--c)}.z-ap2 b{color:var(--c)}
 .z-lib h2{font-size:20px;color:var(--ink);margin:40px 0 12px;letter-spacing:-.03em}
@@ -124,7 +124,7 @@ function map(){const sm=innerWidth<=600,L=sm?96:128,R=sm?598:590,gap=sm?35:27;$(
  const w=D.pts.filter(p=>p[2]<330&&p[1]!=='철원'),r=D.pts.filter(p=>!w.includes(p));
  $('lbs').innerHTML=[[w,L,'end',-1],[r,R,'start',1]].map(([ps,x,an,s])=>side(ps,x,gap).map(([p,y])=>`<g class="z-lb" data-n="${p[0]}" tabindex="0" role="button" aria-label="${p[0]} ${e(p[1])}"><line x1="${x}" y1="${y}" x2="${p[2]}" y2="${p[3]}"/><circle cx="${p[2]}" cy="${p[3]}" r="${sm?6:4}"/><rect x="${s<0?x-128:x}" y="${y-gap/2}" width="128" height="${gap}" fill="transparent"/><text x="${x+s*5}" y="${y+(sm?8:4.5)}" text-anchor="${an}"><tspan class="no">${p[0]}</tspan>${sm?'':' '+e(p[1])}</text></g>`).join('')).join('');mark()}
 function mark(){document.querySelectorAll('.z-lb').forEach(g=>{g.classList.toggle('on',g.dataset.n===sel);g.classList.toggle('off',!!flt&&by[g.dataset.n].un!==flt)})}
-function pick(n){sel=n;const l=by[n],p=D.pn.includes(n);$('pk').className='z-pk'+(p?'':' np');$('pk').innerHTML=(p?`<img ${PIC[n]?`src="${PIC[n]}"`:''} alt="">`:'')+`<div><p class="n">${l.n} ${e(l.t)}</p><h2>${e(l.q)}</h2><p class="k">${e(l.k)}</p>${l.u?`<a class="z-go" ${url(l)}>차시 보기</a>`:'<span class="k">개발 중</span>'}</div>`;mark()}
+function pick(n){sel=n;const l=by[n],p=D.pn.includes(n);$('pk').className='z-pk'+(p?'':' np');$('pk').innerHTML=(p?`<img ${PIC[n]?`src="${PIC[n]}"`:''} alt="">`:'')+`<div><p class="n">${l.n} ${e(l.t)}</p><h2>${l.u?`<a class="z-lk" ${url(l)}>${e(l.q)}</a>`:e(l.q)+'<span class="z-dv">개발 중</span>'}</h2><p class="k" style="margin-bottom:0">${e(l.k)}</p></div>`;mark()}
 $('fl').innerHTML=['전체',1,2,3,4,5].map((x,i)=>`<button type="button" data-u="${i}" aria-pressed="${!i}">${i?x+'단원':x}</button>`).join('');
 $('fl').onclick=v=>{const b=v.target.closest('button');if(!b)return;flt=+b.dataset.u;[...$('fl').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(flt&&by[sel].un!==flt)pick(D.pts.find(p=>by[p[0]].un===flt)[0]);else mark()};
 $('lbs').onclick=v=>{const g=v.target.closest('.z-lb');if(g)pick(g.dataset.n)};
@@ -133,7 +133,7 @@ map();pick(sel);let sm0=innerWidth<=600;addEventListener('resize',()=>{const s=i
 $('cols').innerHTML=D.units.map((u,i)=>`<div><h3><a href="#unit${i+1}"><small>${i+1}단원</small>${e(u.name)}</a></h3>${u.L.map(l=>`<a class="r" ${url({...l,un:i+1})}><b>${l.n}</b><span>${e(l.t)}</span></a>`).join('')}</div>`).join('');
 // 단원
 const UP={1:'야외조사에서 기록하는 학생',2:'성수동의 옛 공장과 새 건물',3:'거제의 조선소',4:'설악산 울산바위',5:'독도'};
-function unit(i){const u=D.units[i-1];let k=0;$('v-unit').innerHTML=`<div class="z-uh${UP[i]?' ph':''}"${UP[i]?` style="background-image:url(img/u${i}.jpg)${i===2?";background-position:center 72%":""}" role="img" aria-label="${UP[i]}"`:''}><div class="z-wrap"><p class="u">${i}단원</p><h1>${e(u.name)}</h1><p class="i">${e(u.idea)}</p></div></div>`+u.g.map(([g,n])=>{const L=u.L.slice(k,k+=n);return `<section class="z-wrap z-gr"><h2>${e(g)}<small>${n}차시</small></h2><div>${L.map(l0=>{const l=by[l0.n];return `<div class="z-rw"><span class="no">${l.n}</span><div><h3>${e(l.t)}</h3><p>${e(l.q)}</p>${l.a.length?`<p class="ap">${l.a.map(a=>`<a href="${e(a[0])}" ${ext}>웹앱 · ${e(a[1])}</a>`).join('')}</p>`:''}</div><p class="k">${e(l.k)}</p>${l.u?`<a class="to" ${url(l)}>차시 보기</a>`:'<span class="dv">개발 중</span>'}</div>`}).join('')}</div></section>`}).join('')}
+function unit(i){const u=D.units[i-1];let k=0;$('v-unit').innerHTML=`<div class="z-uh${UP[i]?' ph':''}"${UP[i]?` style="background-image:url(img/u${i}.jpg)${i===2?";background-position:center 72%":""}" role="img" aria-label="${UP[i]}"`:''}><div class="z-wrap"><p class="u">${i}단원</p><h1>${e(u.name)}</h1><p class="i">${e(u.idea)}</p></div></div>`+u.g.map(([g,n])=>{const L=u.L.slice(k,k+=n);return `<section class="z-wrap z-gr"><h2>${e(g)}<small>${n}차시</small></h2><div>${L.map(l0=>{const l=by[l0.n];return `<div class="z-rw"><span class="no">${l.n}</span><div><h3>${l.u?`<a class="z-lk" ${url(l)}>${e(l.t)}</a>`:e(l.t)+'<span class="z-dv">개발 중</span>'}</h3><p>${e(l.q)}</p>${l.a.length?`<p class="ap">${l.a.map(a=>`<a href="${e(a[0])}" ${ext}>웹앱 · ${e(a[1])}</a>`).join('')}</p>`:''}</div><p class="k">${e(l.k)}</p></div>`}).join('')}</div></section>`}).join('')}
 // 자료실
 $('ap2').innerHTML=all.flatMap(l=>by[l.n].a.map(a=>`<a href="${e(a[0])}" ${ext}><b>${l.n}</b><span>${e(a[1])}</span></a>`)).join('');
 const C=["땅의 모습과 변화","인구·가구·사회","경제·산업·상권","환경·기후·에너지","교통·이동·접근성","해양·영토·국경","북한·통일","관광·여가·생활","농업·식품·1차산업"];
@@ -162,5 +162,5 @@ addEventListener('hashchange',route);route(true);
 </body></html>
 
 <script>/* 새 버전이 올라오면 스스로 바꾼다 */
-(function(){var V='20261226192120';function ck(){fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(n===V||!/^\d{14}$/.test(n)||location.search==='?v='+n)return;location.replace(location.pathname+'?v='+n+location.hash)}).catch(function(){})}
+(function(){var V='20261226192526';function ck(){fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(n===V||!/^\d{14}$/.test(n)||location.search==='?v='+n)return;location.replace(location.pathname+'?v='+n+location.hash)}).catch(function(){})}
 ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()});})();</script>
