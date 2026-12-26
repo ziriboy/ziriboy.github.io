@@ -23,3 +23,17 @@
 @media(max-width:620px){.kgm h1.ttl{font-size:24px!important}.kgm .hd .lab,.kgm .hd .lab span{font-size:12.5px!important}.kgm .hd .lab{gap:10px}.kgm .hd .lab span:last-child{white-space:nowrap;flex:none}.kgm .sh h2,.kgm .actsec .sh h2{font-size:19.5px!important}.kgm .ov .r{grid-template-columns:1fr!important}.kgm .ov ol.qs li{grid-template-columns:22px 1fr!important}}
 /* 끝: 핵심 아이디어 */
 .kgm .ov.fin{margin:44px 0 40px}.kgm .ov .r:last-child{border-bottom:0}
+/* 장식 정리 (2026-12-26): 선=절의 시작, 옅은 파랑 바탕=용어, 가는 테두리+주황 이름표=학생이 할 일. 그 밖에는 글자 크기와 여백으로 구분 */
+.kgm .hd{padding:0 0 26px}.kgm .hd .lab{justify-content:flex-start;gap:10px;border:0!important;padding:0!important;margin:0 0 10px!important;color:var(--mid);font-weight:500}.kgm .hd .lab span:last-child{order:-1;background:none;padding:0;color:var(--c);font-weight:700}
+.kgm .ov{background:none;border-radius:0;padding:4px 0;border-top:1px solid var(--line);margin:0 0 44px}.kgm .ov .r{padding:14px 0;border-bottom:0}.kgm .ov .r+.r{padding-top:0}.kgm .ov .bg{color:var(--ink2)}
+.kgm .sec{margin:0 0 68px}.kgm .sh,.kgm .sec.actsec .sh{display:block!important;border:0!important;border-top:1.5px solid var(--c)!important;padding:14px 0 0!important;margin:0 0 6px!important}.kgm .sec.actsec .sh{border-top-color:var(--a)!important;margin-bottom:16px!important}
+.kgm .sh .lab{margin:0 0 3px!important;gap:8px;color:var(--mid);font-weight:500}.kgm .sh .lab b,.kgm .sec.actsec .sh .lab b{background:none;color:var(--c);padding:0;border-radius:0;font-size:13.5px}.kgm .sec.actsec .sh .lab b{color:var(--a-d)}.kgm .sh h2{padding:0}
+.kgm .st{border-top:0;padding:26px 0 0}.kgm .sh+.st{padding-top:16px}.kgm .st>h3:before{background:none;padding:0;border-radius:0;font-size:14px;font-weight:600}
+.kgm .st p b,.kgm .st td b{background:none;color:var(--c-d);font-weight:700}
+.kgm table.t th{background:none!important;color:var(--mid);font-weight:600;border-bottom:1px solid var(--ink2)!important;border-radius:0!important}.kgm table.t th:first-child,.kgm table.t td:first-child{padding-left:0}.kgm table.t tr.em td{background:none!important;color:var(--c-d);font-weight:600}
+.kgm .ana,.kgm .act{border:1px solid var(--line);border-radius:10px;background:#fff}.kgm .ana{padding:14px 18px}.kgm .ana .k,.kgm .act .top .lab{color:var(--a-d);font-weight:700}.kgm .ana ol li:before{color:var(--mid);font-weight:600}
+.kgm .act .top{background:none;padding:14px 18px 0}.kgm .act .in{padding:8px 18px 16px}.kgm .act .q:before{content:none}.kgm .act .top .go{border:1px solid var(--a);color:var(--a-d)!important}
+.kgm .act ol li,.kgm .act .qb{border-top-color:var(--line)}.kgm .act ol li:before,.kgm .act .qn{background:none;color:var(--a-d);justify-content:flex-start;border-radius:0;font-size:14px}.kgm .act ol li{padding:8px 0}
+.kgm .deep,.kgm .deep .g4{background:none}.kgm .deep{border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0;margin:36px 0 0}.kgm .deep>.dl{color:var(--mid);font-size:13px!important;letter-spacing:0;font-weight:600}.kgm .deep>.dt{font-size:16px!important}.kgm .deep dl.gl{background:var(--c-w)}
+.kgm .pos .read{background:none}.kgm .data{border-style:solid;border-color:var(--line)}.kgm .tg{background:none;padding:0;font-weight:500}
+.kgm .ov.fin{border-bottom:0;border-top:1.5px solid var(--c);margin:0 0 20px}
