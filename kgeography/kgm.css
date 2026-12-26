@@ -5,4 +5,8 @@
 .kgm .ph,.kgm .doc,.kgm .pair,.kgm .trio,.kgm .quad{margin:14px 0 16px!important}
 .kgm figure.imageblock img{border-radius:8px}
 .kgm .ana p:last-child{margin:0!important}
+.kgm .st.nost{counter-increment:none}
+.kgm .mh{font-weight:700;color:var(--c-d);margin:14px 0 4px!important}
+.kgm ol.nm{counter-reset:nm;margin:8px 0 10px!important}.kgm ol.nm li{counter-increment:nm;position:relative;padding-left:20px!important;margin:0 0 4px!important}.kgm ol.nm li:before{content:counter(nm) "."!important;display:block!important;position:absolute;left:0;font-weight:700;color:var(--c)}
+.kgm .cap2{font-size:12px!important;color:var(--mid);margin:8px 0 0!important}
 .kgm .st p[data-ke-size]{letter-spacing:inherit}
