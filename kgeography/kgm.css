@@ -21,8 +21,5 @@
 .kgm figure.imageblock figcaption,.kgm p.cap,.kgm .cap2,.kgm .aside{font-size:13.5px!important}
 .kgm .pos h4{font-size:15px!important}.kgm .pos h4 span{font-size:13.5px}.kgm .go{font-size:14px}
 @media(max-width:620px){.kgm h1.ttl{font-size:24px!important}.kgm .hd .lab,.kgm .hd .lab span{font-size:12.5px!important}.kgm .hd .lab{gap:10px}.kgm .hd .lab span:last-child{white-space:nowrap;flex:none}.kgm .sh h2,.kgm .actsec .sh h2{font-size:19.5px!important}.kgm .ov .r{grid-template-columns:1fr!important}.kgm .ov ol.qs li{grid-template-columns:22px 1fr!important}}
-/* 수업 정보 접기 */
-.kgm .ov details.mi>summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding:11px 0;font-size:13.5px;font-weight:600;color:var(--c)}
-.kgm .ov details.mi>summary::-webkit-details-marker{display:none}.kgm .ov details.mi>summary::after{content:"펼치기";margin-left:auto;font-weight:500;color:var(--mid);font-size:13px}.kgm .ov details.mi[open]>summary::after{content:"접기"}
-.kgm .ov details.mi>summary span{font-weight:400;color:var(--mid);font-size:13px}.kgm .ov details.mi[open]>summary{border-bottom:1px solid var(--c-l)}.kgm .ov details.mi .r:last-child{border-bottom:0}
-@media print{.kgm .ov details.mi::details-content{content-visibility:visible;height:auto}}
+/* 끝: 핵심 아이디어 */
+.kgm .ov.fin{margin:44px 0 40px}.kgm .ov .r:last-child{border-bottom:0}
