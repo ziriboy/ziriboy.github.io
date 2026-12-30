@@ -51,6 +51,9 @@
 .kgm dl.gl,.kgm .deep dl.gl{background:#edf3fa}
 .kgm table.t th{color:var(--c);border-bottom:1.5px solid var(--c)!important}
 .kgm .deep>.dl{color:var(--c)}
-.kgm .hd{background:var(--c-d);border-radius:14px 14px 0 0;padding:28px 30px 28px}.kgm .hd h1{color:#fff!important}.kgm .hd .lab,.kgm .hd .lab span:last-child{color:#c5d7ee!important}.kgm .hd .lab span:last-child{color:#fff!important}.kgm .ov{background:#edf3fa;border-radius:0 0 14px 14px;border-top:0;padding:10px 30px 14px}
-@media(max-width:620px){.kgm .hd{padding:20px 18px}.kgm .ov{padding:6px 18px 8px}}
-.kgm .hd:not(:has(+.ov)){border-radius:14px;margin-bottom:36px}
+/* 페이지 전체: 옅은 바탕 위에 절마다 흰 종이 한 장 */
+.kgm .hd{background:none!important;border-radius:0;padding:6px 32px 20px!important}.kgm .hd h1{color:var(--c-d)!important}.kgm .hd .lab,.kgm .hd .lab span:last-child{color:var(--mid)!important}.kgm .hd .lab span:last-child{color:var(--c)!important}
+.kgm .ov{background:none!important;border:0!important;border-radius:0;padding:4px 32px 0!important;margin:0 0 34px!important}.kgm .ov .r:first-child{border-top:1px solid #cdd8e4;padding-top:18px}
+.kgm .sec{background:#fff;border-radius:14px;padding:34px 32px 38px;margin:0 0 22px!important;box-shadow:0 1px 2px rgba(22,58,107,.05)}
+.kgm .sh,.kgm .sec.actsec .sh{border-top:0!important;padding:0!important;margin:0 0 6px!important}.kgm .sh::before{display:none}
+@media(max-width:620px){.kgm .hd{padding:4px 0 14px!important}.kgm .ov{padding:4px 0 0!important;margin:0 0 24px!important}.kgm .sec{margin:0 -16px 12px!important;border-radius:0;padding:26px 16px 30px}}
