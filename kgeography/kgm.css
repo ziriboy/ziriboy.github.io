@@ -43,3 +43,14 @@
 /* 절 구분을 뚜렷하게 */
 .kgm .sec{margin:0 0 120px}.kgm .sh,.kgm .sec.actsec .sh{border-top-width:2px!important;padding:18px 0 0!important;margin:0 0 10px!important}.kgm .sh h2,.kgm .actsec .sh h2{font-size:24px!important}.kgm .ov{margin:0 0 72px}.kgm .ov.fin{border-top-width:2px;padding-top:8px;margin:0 0 20px}
 @media(max-width:620px){.kgm .sec{margin:0 0 84px}.kgm .sh h2,.kgm .actsec .sh h2{font-size:20.5px!important}.kgm .ov{margin:0 0 52px}}
+/* 색 (2026-12-30): 여는 면=차시 소개, 파란 굵은 선과 큰 번호=절, 옅은 파랑=용어, 옅은 주황=학생이 할 일 */
+.kgm .sh,.kgm .sec.actsec .sh{border-top:1px solid var(--c-l)!important;position:relative;padding:20px 0 0!important}.kgm .sh::before{content:"";position:absolute;left:0;top:-2px;width:64px;height:4px;background:var(--c)}.kgm .sec.actsec .sh::before{background:var(--a)}
+.kgm .sh .lab{align-items:baseline;gap:10px;color:var(--c);font-weight:600;margin:0 0 2px!important}.kgm .sh .lab b,.kgm .sec.actsec .sh .lab b{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.kgm .sec.actsec .sh .lab{color:var(--a-d)}
+.kgm .sh h2{color:var(--c-d)!important}.kgm .st p b,.kgm .st td b{color:var(--c)}
+.kgm .ana,.kgm .act{border:0;background:#fcf5ed}.kgm .ana{padding:16px 20px}.kgm .act .top{padding:16px 20px 0}.kgm .act .in{padding:8px 20px 18px}.kgm .act ol li,.kgm .act .qb{border-top-color:#f0dfcc}
+.kgm dl.gl,.kgm .deep dl.gl{background:#edf3fa}
+.kgm table.t th{color:var(--c);border-bottom:1.5px solid var(--c)!important}
+.kgm .deep>.dl{color:var(--c)}
+.kgm .hd{background:var(--c-d);border-radius:14px 14px 0 0;padding:28px 30px 28px}.kgm .hd h1{color:#fff!important}.kgm .hd .lab,.kgm .hd .lab span:last-child{color:#c5d7ee!important}.kgm .hd .lab span:last-child{color:#fff!important}.kgm .ov{background:#edf3fa;border-radius:0 0 14px 14px;border-top:0;padding:10px 30px 14px}
+@media(max-width:620px){.kgm .hd{padding:20px 18px}.kgm .ov{padding:6px 18px 8px}}
+.kgm .hd:not(:has(+.ov)){border-radius:14px;margin-bottom:36px}
