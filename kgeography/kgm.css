@@ -58,5 +58,10 @@
 .kgm .sh,.kgm .sec.actsec .sh{border-top:0!important;padding:0!important;margin:0 0 6px!important}.kgm .sh::before{display:none}
 @media(max-width:620px){.kgm .hd{padding:4px 0 14px!important}.kgm .ov{padding:4px 0 0!important;margin:0 0 24px!important}.kgm .sec{margin:0 -16px 12px!important;border-radius:0;padding:26px 16px 30px}}
 
+#v-l .kgm figure.imageblock.fc img{aspect-ratio:9/4!important;object-fit:cover!important;height:auto!important;width:100%!important}
+#v-l .kgm figure.imageblock.fb img{aspect-ratio:9/4!important;object-fit:contain!important;height:auto!important;width:100%!important}
+@media (min-width:621px){#v-l .kgm .pair:not(.full) figure.imageblock.fx img{aspect-ratio:1.108!important;object-fit:cover}}
+@media (max-width:620px){#v-l .kgm figure.imageblock.fc img{aspect-ratio:16/9!important}#v-l .kgm figure.imageblock.fb img,#v-l .kgm figure.imageblock.fn img{aspect-ratio:auto!important}}
+
 .kgm .ov ol:not(.qs) li:only-child{grid-template-columns:1fr}
 .kgm .ov ol:not(.qs) li:only-child .n{display:none}
