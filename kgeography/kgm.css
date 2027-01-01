@@ -73,3 +73,4 @@
 .kgm .act ol li>span:only-child,.kgm .act ol li>span:first-child{grid-column:2/-1}
 .kgm table.t td.k .tg{margin:0;font-weight:400}.kgm .act .fillt td.k,.kgm .act .fillt th:first-child{color:var(--ink)!important}
 .kgm .fillt{table-layout:fixed;width:100%}
+.kgm table.t td.k .tg{white-space:normal;display:inline-block}
