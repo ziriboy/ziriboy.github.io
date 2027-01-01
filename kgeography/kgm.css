@@ -67,7 +67,7 @@
 .kgm .ov ol:not(.qs) li:only-child .n{display:none}
 
 /* 차시 본문 양쪽 맞춤, 채우는 표 */
-@media(min-width:700px){.kgm:has([id^=kg21-],[id^=kg22-]) :is(.st,.bg) p{text-align:justify}.kgm p.cap,.kgm .cap2,.kgm .ana p,.kgm .act p{text-align:left!important}}
+@media(min-width:700px){.kgm:has([id^=kg21-],[id^=kg22-],[id^=kg23-],[id^=kg24-]) :is(.st,.bg) p{text-align:justify}.kgm p.cap,.kgm .cap2,.kgm .ana p,.kgm .act p{text-align:left!important}}
 .kgm .fillt{margin:12px 0 0;background:#fff}.kgm .fillt .ed{height:44px;border:1px solid var(--line)!important;outline:none;padding:6px 10px!important;color:var(--ink);cursor:text}.kgm .fillt td.k{padding-left:10px!important}.kgm .fillt th:first-child{padding-left:10px!important}.kgm .fillt .ed:focus{border-color:var(--a)!important}.kgm .fillt .ed:empty:before{content:attr(data-p);color:var(--soft)}
 .kgm .act .lk{color:var(--a-d)!important;font-weight:600;white-space:nowrap}
 .kgm .act ol li>span:only-child,.kgm .act ol li>span:first-child{grid-column:2/-1}
