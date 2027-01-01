@@ -60,6 +60,20 @@
 
 #v-l .kgm figure.imageblock.fc img{aspect-ratio:9/4!important;object-fit:cover!important;height:auto!important;width:100%!important}
 #v-l .kgm figure.imageblock.fb img{aspect-ratio:9/4!important;object-fit:contain!important;height:auto!important;width:100%!important}
+#v-l .kgm .cmp,.kgm .cmp{--p:.5;--x:calc(18px + (100% - 36px)*var(--p));position:relative;margin:6px 0 8px;overflow:hidden;border-radius:8px;background:#fff}
+#v-l .kgm .cmp figure.imageblock{margin:0!important}
+#v-l .kgm .cmp figure.imageblock img{display:block;width:100%!important;height:auto!important;border-radius:0!important;background:#fff}
+.kgm .cmp figcaption{display:none!important}
+#v-l .kgm .cmp p{display:none}
+#v-l .kgm .cmp figure.imageblock~figure.imageblock{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.kgm .cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#373b43;pointer-events:none}
+.kgm .cmp i:after{content:"\2194";position:absolute;bottom:8px;left:50%;width:30px;height:30px;margin:0 0 0 -15px;border-radius:50%;background:#373b43;color:#fff;font:normal 16px/29px sans-serif;text-align:center}
+.kgm .cmp span.cl,.kgm .cmp span.cr{position:absolute;top:10px;padding:3px 9px;border-radius:5px;background:#fffe;color:#23262c;font-size:13px;pointer-events:none}
+.kgm .cmp .cl{left:10px}.kgm .cmp .cr{right:10px}
+.kgm .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.kgm .cmp input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:600px}
+.kgm .cmp input::-moz-range-thumb{width:36px;height:600px;border:0}
+.kgm .cmp input:focus-visible~*,.kgm .cmp:focus-within{outline:2px solid #1f4f8f;outline-offset:2px}
 @media (min-width:621px){#v-l .kgm .pair:not(.full) figure.imageblock.fx img{aspect-ratio:1.108!important;object-fit:cover}}
 @media (max-width:620px){#v-l .kgm figure.imageblock.fc img{aspect-ratio:16/9!important}#v-l .kgm figure.imageblock.fb img,#v-l .kgm figure.imageblock.fn img{aspect-ratio:auto!important}}
 
