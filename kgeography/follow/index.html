@@ -2,82 +2,67 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>음식 따라가기</title>
 <meta name="claude:search" content="식품 포장지를 찍거나 이름을 적으면 생산에서 식탁까지 거친 곳을 지도에 잇고, 곳마다 하는 일, 참여하는 사람, 환경, 제도와 표시를 표로 정리하는 지리 수업 도구. 상품사슬 조사, 원산지 추적, 푸드 트레이서.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../kg-app/app.css">
 <style>
-:root{--ink:#1b1f27;--ink2:#373b43;--mid:#666c76;--line:#dfe4ea;--c:#1f4f8f;--d:#163a6b;--w:#eef3f9;--o:#b9531a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink2);color-scheme:light;font:15px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.in{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{color:var(--d);line-height:1.3;margin:0}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;color:var(--ink)}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--o);outline-offset:2px}
-.btn{min-height:44px;padding:0 18px;border:1px solid var(--c);border-radius:8px;background:#fff;color:var(--c);font-weight:600}.btn.p{background:var(--c);color:#fff}.btn:disabled{opacity:.45;cursor:default}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.top{background:var(--d);color:#fff;padding:30px 0 26px}.top h1{color:#fff;font-size:32px}.top p{margin:6px 0 18px;color:#d5e1f0;max-width:44em}
-.ask{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:stretch}
-.ask .ph{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;background:#fff;color:var(--d);font-weight:700;cursor:pointer}
-.ask .ph:focus-within{outline:2px solid #ffb27f;outline-offset:2px}.ask input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-.ask input[type=text]{height:48px;border:0;border-radius:8px;padding:0 14px;font-size:16px;color:var(--ink);background:#fff}
-.ask .btn{background:var(--o);border-color:var(--o);color:#fff;min-height:48px}
-.th{display:flex;gap:8px;margin-top:12px}.th img{width:74px;height:74px;object-fit:cover;border-radius:6px}
-.top small{display:block;margin-top:10px;color:#b9c9dd;font-size:13px}
-.sh{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px;margin:14px 0 0;padding:0;font-size:14px;color:#d5e1f0}.sh b{display:block;color:#fff}.ask.m{grid-template-columns:minmax(0,1fr) auto}
-@media(max-width:640px){.sh{grid-template-columns:1fr}.ask,.ask.m{grid-template-columns:1fr}.top h1{font-size:28px}}
-</style>
-<header class="top"><div class="in">
+.kg-h .in{padding-bottom:14px}.kg-c a{color:var(--blue)}#out{margin-top:14px}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.ask.m{grid-template-columns:minmax(0,1fr) auto}
+.ask .ph{display:flex;align-items:center;justify-content:center;cursor:pointer}.ask .ph:focus-within{outline:2px solid var(--blue);outline-offset:2px}.ask input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.th{display:flex;gap:8px}.th img{width:74px;height:74px;object-fit:cover;border-radius:6px;margin-top:12px}
+.sh,.mn{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;font-size:14px;color:var(--mid)}.sh{margin:14px 0 8px}.sh b,.mn b{display:block;font-weight:600;color:var(--ink)}
+.mn{counter-reset:m}.mn li{counter-increment:m}.mn b:before{content:counter(m) " ";color:var(--blue)}
+#ans{min-height:96px;margin:14px 0 10px}#lab{min-height:150px;margin:8px 0 10px}#me{margin-top:10px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar{height:3px;background:var(--line);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:var(--blue);animation:m 1.6s infinite linear}@keyframes m{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.er{color:#9b2c12}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}.ex{color:var(--or);font-weight:600;font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:start}
+#map{display:block;width:100%;height:auto;background:#e6ecf2;border-radius:8px}
+ol.ch{list-style:none}.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}.ch li:first-child{border-top:0;padding-top:0}
+.ch b.n{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.k{color:var(--soft);font-size:12.5px;margin-right:6px}
+.ev{display:inline-block;font-size:12.5px;font-weight:600;margin-left:6px;white-space:nowrap}.ev.label{color:var(--blue)}.ev.web{color:#2d6b4a}.ev.guess{color:var(--or)}
+.lg{display:flex;gap:2px 16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--soft)}.lg .ev{margin:0 5px 0 0}
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:10px;font-size:14px;line-height:1.6}.gr p{margin-top:2px}
+.pl{padding-left:20px;margin-top:8px;font-size:14px}.pl li{margin:3px 0}ol.pl{font-size:13px;color:var(--mid);overflow-wrap:anywhere}
+sup{line-height:0}sup a{text-decoration:none;font-weight:600;padding:0 1px}
+.lk{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:10px;font-size:13.5px}
+@media(max-width:700px){.two,.gr{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.sh,.mn,.ask,.ask.m{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none}}
+</style></head>
+<body class="kg">
+<header class="kg-h"><div class="in">
+<div class="up"><a href="https://ziriboy.github.io/kgeography/#unit2">한국지리 탐구 · 2단원 대단원 평가와 프로젝트</a></div>
 <h1>음식 따라가기</h1>
-<p id="ld">포장지를 찍으면 생산지에서 식탁까지 거친 곳과 사람, 환경, 제도를 지도와 표로 정리합니다.</p>
+<p class="sub" id="ld">포장지를 찍으면 생산지에서 식탁까지 거친 곳과 사람, 환경, 제도를 지도와 표로 정리합니다.</p>
+</div></header>
+<main class="kg-m">
+<section class="kg-c">
 <div class="ask">
-<label class="ph" for="f">포장지 찍기<input id="f" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<label class="ph kg-b" for="f">포장지 찍기<input id="f" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
 <input id="q" type="text" placeholder="또는 식품 이름, 이력번호를 적습니다" aria-label="식품 이름이나 이력번호" maxlength="200">
-<button class="btn" id="go">조사하기</button></div>
+<button class="kg-b p" id="go">조사하기</button></div>
 <div class="th" id="th"></div>
 <ul class="sh"><li><b>앞면</b> 이름, 지역을 알리는 문구와 그림</li><li><b>뒷면</b> 원산지, 원재료, 제조원과 유통원 주소</li><li><b>번호와 마크</b> 이력번호, 난각번호, 인증 표시</li></ul>
 <small>달걀, 고기, 김, 멸치, 쌀처럼 표시가 많은 식품이 잘 맞습니다. 사람 얼굴이나 집 주소는 나오지 않게 찍습니다.</small>
-</div></header>
-<style>
-.st{background:var(--w);padding:18px 0}.st p{margin:0}.st .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.st textarea{width:100%;min-height:150px;margin:8px 0 10px;padding:10px 12px;border:1px solid #b8c6d8;border-radius:8px;background:#fff;font-size:16px;line-height:1.55}
-.bar{height:3px;background:#cfdceb;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:var(--o);animation:m 1.6s infinite linear}@keyframes m{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
-.mn{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px}.mn li{counter-increment:m}.mn b{display:block;color:var(--ink)}.mn b:before{content:counter(m) ". ";color:var(--c)}.mn span{font-size:14px}#ans{min-height:96px;margin-top:14px}@media(max-width:640px){.mn{grid-template-columns:1fr}}
-.er{color:#9b2c12;font-weight:600}
-</style>
-<section class="st" id="busy" hidden><div class="in"><div class="row"><p id="bt" role="status"></p><button class="btn" id="stop">멈추기</button></div><div class="bar"><i></i></div></div></section>
-<section class="st" id="err" hidden><div class="in"><p class="er" id="et" role="alert"></p></div></section>
-<section class="st" id="man" hidden><div class="in"><ol class="mn"><li><b>요청문 복사하기</b><span>위에 식품 이름을 적고 단추를 누릅니다.</span></li><li><b>내가 쓰는 AI에 붙여넣기</b><span><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> 등에 포장지 사진과 함께 보냅니다.</span></li><li><b>답을 가져오기</b><span>받은 답을 모두 복사해 아래에 붙여넣습니다.</span></li></ol><textarea id="ans" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답을 붙여넣습니다"></textarea><button class="btn p" id="mk">지도와 표 만들기</button></div></section>
-<section class="st" id="chk" hidden><div class="in"><label for="lab"><h2>포장지에서 읽은 내용</h2></label><p>틀리게 읽은 곳을 고친 뒤 조사합니다.</p><textarea id="lab"></textarea><button class="btn p" id="go2">이 내용으로 조사하기</button></div></section>
-<style>
-main.in{padding:28px 20px 50px}.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}.hd h2{font-size:25px;margin:0}.hd p{margin:4px 0 0}
-.ex{color:var(--o);font-weight:600;font-size:13px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:26px;align-items:start}
-#map{display:block;width:100%;height:auto;background:#e6ecf2;border-radius:10px}
-ol.ch{list-style:none;margin:0;padding:0}.ch li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line)}.ch li:first-child{border-top:0;padding-top:0}
-.ch b.n{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px}.ch p{margin:2px 0 0}
-.k{color:var(--mid);font-size:13px;margin-right:6px}
-.ev{display:inline-block;font-size:12.5px;font-weight:600;margin-left:6px;white-space:nowrap}.ev.label{color:var(--c)}.ev.web{color:#2d6b4a}.ev.guess{color:var(--o)}
-.lg{display:flex;gap:4px 18px;flex-wrap:wrap;margin:12px 0 0;font-size:13px;color:var(--mid)}.lg .ev{margin:0 5px 0 0}
-section.s{border-top:2px solid var(--d);margin-top:30px;padding-top:14px}
-.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 30px}.gr p{margin:3px 0 0}
-ul.pl{margin:0;padding-left:18px}ul.pl li{margin:4px 0}
-.me textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid #b8c6d8;border-radius:8px;font-size:16px}
-.src{font-size:13.5px}a{color:var(--c)}sup a{text-decoration:none;font-weight:600;padding:0 1px}
-.lk{display:flex;gap:6px 18px;flex-wrap:wrap;margin:10px 0 0}
-@media(max-width:760px){.two,.gr{grid-template-columns:minmax(0,1fr)}}
-</style>
-<main class="in" id="out">
-<div class="hd"><div><span class="ex" id="ex"></span><h2 id="nm"></h2><p id="sm"></p></div><button class="btn" id="cp">글로 복사하기</button></div>
+</section>
+<section class="kg-c" id="busy" hidden><div class="row"><p id="bt" role="status"></p><button class="kg-b" id="stop">멈추기</button></div><div class="bar"><i></i></div></section>
+<section class="kg-c" id="err" hidden><p class="er" id="et" role="alert"></p></section>
+<section class="kg-c" id="man" hidden><ol class="mn"><li><b>요청문 복사하기</b><span>위에 식품 이름을 적고 단추를 누릅니다.</span></li><li><b>내가 쓰는 AI에 붙여넣기</b><span><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> 등에 포장지 사진과 함께 보냅니다.</span></li><li><b>답을 가져오기</b><span>받은 답을 모두 복사해 아래에 붙여넣습니다.</span></li></ol><textarea id="ans" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답을 붙여넣습니다"></textarea><button class="kg-b p" id="mk">지도와 표 만들기</button></section>
+<section class="kg-c" id="chk" hidden><label for="lab"><h2>포장지에서 읽은 내용</h2></label><p class="d">틀리게 읽은 곳을 고친 뒤 조사합니다.</p><textarea id="lab"></textarea><button class="kg-b p" id="go2">이 내용으로 조사하기</button></section>
+<div id="out">
+<section class="kg-c">
+<div class="hd"><div><span class="ex" id="ex"></span><h2 id="nm"></h2><p class="d" id="sm"></p></div><button class="kg-b" id="cp">글로 복사하기</button></div>
 <div class="two"><div><svg id="map" role="img" aria-label="거쳐 온 곳을 이은 지도"></svg>
 <div class="lg"><span><span class="ev label">포장지</span>포장지나 이력번호에 있는 사실</span><span><span class="ev web">웹 자료</span>출처가 있는 내용</span><span><span class="ev guess">추정</span>확인이 필요한 내용</span></div></div>
 <ol class="ch" id="ch"></ol></div>
-<section class="s"><h2>생산지의 환경</h2><div class="gr" id="en"></div></section>
-<section class="s"><h2>제도와 표시</h2><div class="gr" id="ru"></div></section>
-<section class="s"><h2>포장지는 무엇을 보여 주고, 무엇을 감출까?</h2><div class="gr" id="pk"></div></section>
-<section class="s"><h2>더 확인할 것</h2><ul class="pl" id="un"></ul><div class="lk"><a href="https://fishtrace.go.kr/" target="_blank" rel="noopener">수산물 이력조회</a><a href="https://aunit.mtrace.go.kr/" target="_blank" rel="noopener">축산물 이력조회</a><a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식품안전나라</a></div></section>
-<section class="s me"><label for="me"><h2>나의 소비는 이 연결을 바꿀 수 있을까?</h2></label><textarea id="me" placeholder="지도에서 달라질 곳과 그대로일 곳을 하나씩 골라 까닭을 적습니다."></textarea></section>
-<section class="s src"><h2>출처</h2><ol class="pl" id="so" style="margin:0;padding-left:22px"></ol></section>
+</section>
+<section class="kg-c"><h2>생산지의 환경</h2><div class="gr" id="en"></div></section>
+<section class="kg-c"><h2>제도와 표시</h2><div class="gr" id="ru"></div></section>
+<section class="kg-c"><h2>포장지는 무엇을 보여 주고, 무엇을 감출까?</h2><div class="gr" id="pk"></div></section>
+<section class="kg-c"><h2>더 확인할 것</h2><ul class="pl" id="un"></ul><div class="lk"><a href="https://fishtrace.go.kr/" target="_blank" rel="noopener">수산물 이력조회</a><a href="https://aunit.mtrace.go.kr/" target="_blank" rel="noopener">축산물 이력조회</a><a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식품안전나라</a></div></section>
+<section class="kg-c"><label for="me"><h2>나의 소비는 이 연결을 바꿀 수 있을까?</h2></label><textarea id="me" placeholder="지도에서 달라질 곳과 그대로일 곳을 하나씩 골라 까닭을 적습니다."></textarea></section>
+<section class="kg-c"><h2>출처</h2><ol class="pl" id="so"></ol></section>
+</div>
 </main>
 <script src="geo.js"></script>
 <script>
