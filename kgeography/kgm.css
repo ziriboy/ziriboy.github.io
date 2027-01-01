@@ -74,3 +74,4 @@
 .kgm table.t td.k .tg{margin:0;font-weight:400}.kgm .act .fillt td.k,.kgm .act .fillt th:first-child{color:var(--ink)!important}
 .kgm .fillt{table-layout:fixed;width:100%}
 .kgm table.t td.k .tg{white-space:normal;display:inline-block}
+.kgm .act table.fillt{border-collapse:collapse!important;border:1px solid #d9dde3!important}.kgm .act table.fillt tr>th,.kgm .act table.fillt tr>td,.kgm .act table.fillt tr>.ed,.kgm .act table.fillt tr>.ed:focus{border:1px solid #d9dde3!important;background:#fff!important;vertical-align:top}.kgm .act table.fillt tr>th{vertical-align:middle;padding:10px!important}.kgm .act table.fillt tr>.ed:focus{background:#fffaf4!important}
