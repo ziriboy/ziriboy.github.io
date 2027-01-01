@@ -1,321 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>잘못 주차된 전동킥보드를 찾아라!</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-
+<title>잘못 주차된 전동킥보드를 찾아라! | 한국지리 탐구</title>
+<link rel="stylesheet" href="kg-app/app.css?v=9dff87">
+<link rel="stylesheet" href="kg-app/leaflet/leaflet.css">
+<script src="kg-app/leaflet/leaflet.js"></script>
 <style>
-:root{
-  --ink:#14171A; --ink2:#333A41; --mute:#6B7076;
-  --paper:#F4F3EF; --card:#FFFFFF; --line:#DFDBD2; --line2:#EDEAE3;
-  --tactile:#2B3338; --me:#2F6FD1; --tow:#D93B2B; --warn:#DE8A2C; --calm:#2C6E6A; --ok:#2F7D4F; --stn:#12456F;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-          "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.55;
-  -webkit-text-size-adjust:100%;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-button{font-family:inherit;font-size:inherit;cursor:pointer}
-input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
-
-header{background:var(--card);color:var(--ink);padding:10px 16px 9px;flex:none;border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;line-height:1.25}
-.brand small{display:block;font-weight:600;color:var(--mute);font-size:11.5px;letter-spacing:0;margin:0 0 2px}
-.hspace{flex:1}
-.chip{font-size:12px;background:var(--paper);
-  border:1px solid var(--line);color:var(--mute);padding:3px 10px;border-radius:99px;white-space:nowrap}
-.chip b{color:var(--ink);font-weight:700}
-.chip:hover{background:var(--line2)}
-
-
-nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);flex:none}
-nav button{border:0;background:none;padding:11px 18px 9px;font-weight:700;font-size:13.5px;
-  color:var(--mute);border-bottom:3px solid transparent;letter-spacing:-.02em}
-nav button .n{font-family:var(--mono);font-size:10.5px;opacity:.6;margin-right:5px}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--tactile)}
-nav .navsp{flex:1}
-nav .tool{border:0;background:none;padding:0 14px;font-size:12px;color:var(--mute);font-weight:600}
-nav .tool:hover{color:var(--ink)}
-
-main{flex:1;min-height:0;display:flex}
-#map{flex:1;min-width:0;background:#E8E6E0;position:relative}
-.panel{width:400px;flex:none;background:var(--card);border-left:1px solid var(--line);
-  overflow-y:auto;overscroll-behavior:contain}
-.sec{border-bottom:1px solid var(--line2);padding:14px}
-.sec:last-child{border-bottom:0}
-h2{font-size:12px;font-weight:800;letter-spacing:.06em;margin:0 0 9px}
-h2 .num{font-family:var(--mono);color:var(--mute);margin-right:6px}
-h3{font-size:12.5px;font-weight:700;margin:0 0 7px}
-label.f{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin:0 0 5px}
-label.f span{font-weight:500;color:var(--mute)}
-.hint{font-size:11.5px;color:var(--mute);line-height:1.5}
-input[type=text],input[type=number],input[type=datetime-local],select,textarea{
-  width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#FCFBF9}
-textarea{resize:vertical;line-height:1.6}
-.row{display:flex;gap:7px}
-.row>*{flex:1;min-width:0}
-.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px;
-  font-weight:700;letter-spacing:-.02em}
-.btn:hover{background:var(--ink2)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{background:#F6F5F2}
-.btn.ghost.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.sm{padding:6px 10px;font-size:12px;border-radius:6px;font-weight:600}
-.btn.wide{width:100%}
-.btn.danger{background:#fff;color:var(--tow);border-color:#EFC4BE}
-.btn.danger:hover{background:#FDF2F0}
-
-.drop{border:1.5px dashed var(--line);border-radius:10px;background:#FBFAF7;padding:16px;text-align:center;position:relative}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop .big{font-size:13px;font-weight:700}
-.thumb{width:100%;border-radius:9px;display:block;border:1px solid var(--line)}
-.exif{font-family:var(--mono);font-size:11px;padding:6px 9px;border-radius:6px;margin-top:8px;
-  border:1px solid var(--line);background:#FBFAF7;color:var(--ink2)}
-.exif.ok{background:#F0F7F2;border-color:#C6DFCE;color:#20573A}
-.exif.no{background:#FDF6E8;border-color:#EBD9A6;color:#7A5A05}
-
-.coord{font-family:var(--mono);font-size:12px;background:#FBFAF7;border:1px solid var(--line);
-  border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.coord.empty{color:var(--mute);font-family:var(--sans);padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:7px;font-size:12.5px}
-.coord.empty::before{content:none}
-.coord b{color:var(--calm)}
-
-/* 위반 유형 — 하나의 목록, 여러 개 체크 */
-.catgrp{margin-bottom:10px}
-.catgrp .gh{font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px;margin:0 0 6px;color:var(--ink2)}
-.catgrp .gh i{width:9px;height:9px;border-radius:2px;display:inline-block}
-.catgrp .gh small{font-weight:500;color:var(--mute)}
-.chk{display:block;margin-bottom:5px;position:relative}
-.chk input{position:absolute;opacity:0;width:0;height:0}
-.chk span{display:block;padding:8px 10px 8px 32px;border:1px solid var(--line);border-radius:8px;
-  font-size:13px;background:#fff;line-height:1.35;font-weight:600}
-.chk span:before{content:"";position:absolute;left:10px;top:9px;width:15px;height:15px;
-  border:1.8px solid var(--line);border-radius:4px;background:#fff}
-.chk span small{display:block;font-weight:500;font-size:11px;color:var(--mute);margin-top:1px}
-.chk input:checked+span{border-color:var(--ink);background:#FBFAF7}
-.chk input:checked+span small{color:var(--ink2)}
-.chk input:checked+span:before{background:var(--ink);border-color:var(--ink)}
-.chk.t input:checked+span{border-color:var(--tow);background:#FDF3F1}
-.chk.t input:checked+span:before{background:var(--tow);border-color:var(--tow)}
-.chk.w input:checked+span:before{background:var(--warn);border-color:var(--warn)}
-.chk input:checked+span:after{content:"";position:absolute;left:14.5px;top:13px;width:6px;height:3px;
-  border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
-.chk input:focus-visible+span{outline:2px solid var(--ink2);outline-offset:2px}
-.chksum{font-size:11.5px;color:var(--mute);margin-top:2px}
-
-.entry{display:flex;gap:9px;padding:9px;border:1px solid var(--line2);border-radius:9px;
-  margin-bottom:7px;background:#fff;align-items:flex-start}
-.entry:hover{border-color:var(--line);background:#FCFBF9}
-.entry .ph{width:52px;height:52px;flex:none;border-radius:6px;object-fit:cover;background:#EDEAE3;border:1px solid var(--line2)}
-.entry .meta{flex:1;min-width:0}
-.entry .tt{font-size:12.5px;font-weight:700;line-height:1.4}
-.entry .sub{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:3px}
+:root{--ink:#23262c;--ink2:#555b66;--mute:#6f7682;--card:#fff;--line:#dde2e9;--line2:#e9edf2;--me:#1f4f8f;--tow:#b64f16;--warn:#4f79b3;--calm:#163a6b;--ok:#1f4f8f;--stn:#163a6b;--navy:#163a6b;--soft2:#f6f8fb;
+--mono:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--sans:var(--mono)}
+.hidden{display:none!important}
+.who2{display:flex;gap:12px}.who2 button{background:none;border:0;padding:0;color:var(--mute);font-size:12.5px;cursor:pointer}.who2 button:hover{color:var(--navy);text-decoration:underline}
+.kg-t button[aria-selected=true]{color:var(--navy);font-weight:600;border-color:var(--navy)}
+.kb{padding:0;overflow:hidden}
+.kb main{display:flex;height:max(600px,calc(100dvh - 190px))}
+#map{flex:1;min-width:0;background:#e9edf2;position:relative;z-index:0;font-family:var(--sans)}
+.panel{width:370px;flex:none;border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;font-size:14px}
+.sec{border-bottom:1px solid var(--line2);padding:16px 18px}.sec:last-child{border-bottom:0}
+.kb .sec h2{font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px}
+.kb .sec h3{font-size:13.5px;margin:0 0 6px}
+label.f{display:block;font-size:13px;color:var(--ink2);margin:0 0 5px}label.f span{color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);line-height:1.55}
+.kg input[type=text],.kg input[type=number],.kg input[type=datetime-local],.kg select,.kg textarea{width:100%;min-width:0;padding:8px 10px;border:1px solid #bfc8d4;border-radius:8px;background:#fff;font-size:16px;min-height:40px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.row select{font-size:14px!important;padding:8px 6px!important}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;min-height:40px;cursor:pointer;text-align:center}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#bfc8d4;font-weight:400}.btn.ghost:hover{border-color:var(--me)}
+.btn.ghost.on{background:#eaf0f8;border-color:var(--navy);color:var(--navy);font-weight:600}
+.btn.sm{padding:5px 11px;font-size:13px;min-height:34px}.row>.btn.sm{min-height:40px}
+.btn.wide{width:100%}.btn.danger{background:#fff;color:var(--tow);border-color:#e6c4ad;font-weight:400}
+.filebtn{position:relative;overflow:hidden;display:block}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:60px}
+.pn{display:inline-block;background:var(--soft2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin:0 5px 5px 0;color:var(--ink);font-size:12.5px}
+.pn button{border:0;background:none;color:var(--mute);padding:4px 2px 4px 4px;cursor:pointer}
+.drop{border:1px dashed #bfc8d4;border-radius:8px;background:var(--soft2);padding:14px;text-align:center;position:relative}
+.drop input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.drop .big{font-size:14px}
+.thumb{width:100%;border-radius:8px;display:block}
+.exif{font-size:12.5px;padding:6px 10px;border-radius:8px;margin-top:8px;background:var(--soft2);color:var(--ink2)}.exif.no{background:#fdf4ec}
+.coord{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.coord.empty{color:var(--mute)}.coord b{color:var(--navy);font-weight:600}
+.chk{display:block;margin-bottom:5px;position:relative;cursor:pointer}.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk span{display:block;padding:8px 10px 8px 34px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.45}
+.chk span:before{content:"";position:absolute;left:11px;top:11px;width:15px;height:15px;border:1.5px solid #bfc8d4;border-radius:4px;background:#fff}
+.chk input:checked+span{border-color:var(--navy);background:#eaf0f8;color:var(--navy);font-weight:600}
+.chk input:checked+span:before{background:var(--navy);border-color:var(--navy)}
+.chk input:checked+span:after{content:"";position:absolute;left:15.5px;top:15.5px;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.chk input:focus-visible+span{outline:2px solid var(--me);outline-offset:2px}
+.chksum{font-size:12.5px;color:var(--mute)}
+.savebar{background:#fff}
+.entry{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line2);align-items:flex-start}.entry:first-child{border-top:0}
+.entry .ph{width:54px;height:54px;flex:none;border-radius:6px;object-fit:cover;background:var(--line2)}
+.entry .meta{flex:1;min-width:0}.entry .tt{font-size:13.5px;line-height:1.45}.entry .sub{font-size:12px;color:var(--mute);margin-top:2px}
 .entry .acts{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
-.tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;color:#fff;margin-right:5px}
-.empty{text-align:center;color:var(--mute);font-size:12.5px;padding:22px 10px;
-  border:1.5px dashed var(--line);border-radius:10px;background:#FBFAF7}
-
-.ncols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ncols h3{margin:0;font-size:12.5px}
-.sm2{font-size:10.5px;color:var(--mute);margin:1px 0 6px;line-height:1.35}
-.nrow{display:flex;justify-content:space-between;gap:6px;width:100%;border:0;background:none;padding:4px 6px;margin:0 0 1px;
-  border-radius:6px;font-size:12px;text-align:left;color:var(--ink);cursor:pointer;align-items:baseline}
-.nrow:hover{background:var(--line2)}
-.nrow.act{background:#F1F2F2;box-shadow:inset 0 0 0 1.5px var(--ink2)}
-.nrow b{font-family:var(--mono);font-weight:700;flex:none}
-.nrow.zero{color:var(--mute)}
-.tchart{width:100%;height:auto;display:block}
-.ctab{width:100%;border-collapse:collapse;font-size:12px}
-.ctab th{font-size:10.5px;font-weight:600;color:var(--mute);text-align:left;padding:5px 8px;border-bottom:1.5px solid var(--ink2)}
-.ctab th:last-child,.ctab td.n{text-align:right;font-family:var(--mono);width:52px}
-.ctab td{padding:6px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
-.ctab td.g{font-weight:700;width:30%;border-right:1px solid var(--line2);line-height:1.35}
-.ctab td.g small{display:block;font-weight:400;font-size:10px;color:var(--mute);margin-top:2px}
-.ctab td.g i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
-.ctab tr.it{cursor:pointer}
-.ctab tr.it:hover td:not(.g){background:var(--line2)}
-.ctab tr.it.act td:not(.g){background:#ECEEEE;font-weight:700}
-.ctab tr.it.zero td:not(.g){color:var(--mute)}
-.ctab tr.sub td{font-weight:700;background:#FAFAF8}
-.ctab tr.gend td{border-bottom:1.5px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
-.stat{border:1px solid var(--line2);border-radius:9px;padding:9px 10px;background:#FBFAF7}
-.stat .v{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
-.stat .k{font-size:10.5px;color:var(--mute);margin-top:2px;font-weight:600}
-
-/* 유형 막대 — 누르면 지도에서 그 유형만 */
-.bar{display:block;width:100%;text-align:left;border:0;background:none;padding:4px 5px;margin:0 0 2px;
-  border-radius:6px}
-.bar:hover{background:#F6F5F2}
-.bar.act{background:#F1F2F2;box-shadow:inset 0 0 0 1.5px var(--ink2)}
-.bar .bl{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px;gap:8px;align-items:baseline}
-.bar .bl b{font-weight:600}
-.bar .bl span{font-family:var(--mono);color:var(--mute);flex:none;font-size:10.5px}
-.bar .bt{height:8px;border-radius:99px;background:var(--line2);overflow:hidden}
-.bar .bf{height:100%;border-radius:99px;min-width:2px}
-.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;
-  color:#A8A49B;margin:1px 5px 8px}
-table.mini{width:100%;border-collapse:collapse;font-size:12px}
-table.mini th,table.mini td{padding:5px 6px;border-bottom:1px solid var(--line2);text-align:left}
-table.mini th{font-size:10.5px;color:var(--mute)}
-table.mini td.n{font-family:var(--mono);text-align:right}
-
-.note{font-size:11.5px;background:#FDF6E8;border:1px solid #EBD9A6;color:#7A5A05;
-  padding:8px 10px;border-radius:7px;line-height:1.5}
-.note.calm{background:#F0F5F5;border-color:#C6DBDA;color:#1E4C4A}
-.gate{text-align:center;padding:18px 14px}
-.gate .prog{height:9px;background:var(--line2);border-radius:99px;overflow:hidden;margin:10px 0 7px}
-.gate .prog i{display:block;height:100%;background:var(--calm)}
-.counter{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:right;margin-top:4px}
-.counter.ok{color:var(--ok);font-weight:700}
-.ringpick{display:flex;gap:6px;margin-top:8px}
-.ringpick .k{flex:1;border:1px solid var(--line2);border-radius:8px;padding:7px 8px;text-align:center;background:#FBFAF7}
-.ringpick .k b{font-family:var(--mono);font-size:16px;display:block;line-height:1.2}
-.ringpick .k span{font-size:10.5px;color:var(--mute)}
-.segs{display:flex;gap:5px;margin-top:9px}
-.segs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 4px;
-  font-size:11.5px;font-weight:600}
-.segs button.on{background:var(--calm);border-color:var(--calm);color:#fff}
-
-.mapctl{position:absolute;z-index:600;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;
-  max-width:calc(100% - 76px)}
-.mapctl select,.mapctl input,.mapctl button{border:1px solid var(--line);background:rgba(255,255,255,.97);
-  border-radius:7px;padding:6px 9px;font-size:12px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14);
-  max-width:150px}
-.mapctl input{font-weight:400;width:118px}
-.mapctl button{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mapctl button.ghost{background:rgba(255,255,255,.97);color:var(--ink);border-color:var(--line)}
-.mapctl button.ghost.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.zoomer{position:absolute;z-index:650;right:12px;bottom:74px;display:flex;flex-direction:column;
-  border-radius:11px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.22);border:1px solid var(--line)}
-.zoomer button{width:46px;height:46px;border:0;background:#fff;font-size:24px;line-height:1;
-  color:var(--ink);display:flex;align-items:center;justify-content:center}
-.zoomer button:hover{background:var(--line2)}
-.zoomer button+button{border-top:1px solid var(--line2)}
-.zoomer .lv{height:32px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;
-  display:flex;align-items:center;justify-content:center}
-.zoomer .lv b{color:#fff}
-.legend{position:absolute;z-index:600;bottom:18px;left:10px;background:rgba(255,255,255,.95);
-  border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11.5px;
-  box-shadow:0 1px 5px rgba(0,0,0,.13);line-height:1.75}
-.legend i{width:10px;height:10px;border-radius:99px;display:inline-block;margin-right:6px}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;color:#fff;margin-right:5px}
+.empty{color:var(--mute);font-size:13px}#list .empty{text-align:center;padding:16px 10px;background:var(--soft2);border-radius:8px}
+.sm2{font-size:12px;color:var(--mute);line-height:1.5}
+.tchart{overflow:visible;width:100%;height:auto;display:block}
+.ctab{width:100%;border-collapse:collapse;font-size:13px}
+.ctab th{font-size:12px;font-weight:600;color:var(--me);text-align:left;padding:5px 6px;border-bottom:1px solid var(--navy)}
+.ctab th:last-child,.ctab td.n{text-align:right;width:44px}
+.ctab td{padding:6px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.ctab td.g{font-weight:600;width:29%;line-height:1.4}.ctab td.g small{display:block;font-weight:400;font-size:11.5px;color:var(--mute);margin-top:2px}
+.ctab td.g i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ctab tr.it{cursor:pointer}.ctab tr.it:hover td:not(.g){background:var(--soft2)}.ctab tr.it.act td:not(.g){background:#eaf0f8;font-weight:600}
+.ctab tr.it.zero td:not(.g){color:var(--mute)}.ctab tr.sub td{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{border-radius:8px;padding:9px 10px;background:var(--soft2)}.stat .v{font-size:18px;font-weight:600;line-height:1.25}.stat .k{font-size:12px;color:var(--mute);line-height:1.4}
+.note{font-size:13px;background:#eaf0f8;color:var(--navy);padding:8px 12px;border-radius:8px}
+.gate .prog{height:6px;background:var(--line2);border-radius:9px;overflow:hidden;margin:8px 0}.gate .prog i{display:block;height:100%;background:var(--navy)}
+.counter{font-size:12.5px;color:var(--mute);text-align:right;margin-top:3px}
+.segs{display:flex;gap:6px}.segs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 4px;min-height:38px;font-size:13px;cursor:pointer}
+.segs button.on{background:#eaf0f8;border-color:var(--navy);color:var(--navy);font-weight:600}
+input[type=range]{accent-color:var(--navy)}
+.mapctl{position:absolute;z-index:600;top:10px;left:10px}
+.zoomer{position:absolute;z-index:650;right:10px;top:10px;border-radius:8px;overflow:hidden;border:1px solid #bfc8d4;background:#fff}
+.zoomer button{display:block;width:38px;height:38px;border:0;background:#fff;font-size:20px;line-height:1;cursor:pointer}.zoomer button+button,.zoomer .lv+button{border-top:1px solid var(--line)}.zoomer .lv{display:none}
+.legend{position:absolute;z-index:600;bottom:12px;left:10px;background:#fffffff2;border-radius:8px;padding:6px 11px;font-size:12.5px;line-height:1.75}
+.legend i{width:9px;height:9px;border-radius:9px;display:inline-block;margin-right:6px}
 .picking #map{cursor:crosshair}
-.pickbar{position:absolute;z-index:700;top:52px;left:50%;transform:translateX(-50%);
-  background:var(--ink);color:#fff;font-weight:700;font-size:12.5px;padding:8px 14px;
-  border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.22);white-space:nowrap;text-align:center}
-.pickbar small{display:block;font-weight:600;font-size:11px;opacity:.75}
-.filtbar{position:absolute;z-index:650;bottom:18px;right:12px;background:var(--ink);color:#fff;
-  font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25);
-  display:flex;gap:8px;align-items:center}
-.filtbar button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:99px;
-  width:18px;height:18px;line-height:1;font-size:12px;padding:0}
-
-.stn{width:15px;height:15px;border-radius:50%;background:var(--stn);border:3px solid #fff;
-  box-shadow:0 0 0 1.5px var(--stn), 0 1px 4px rgba(0,0,0,.45)}
-.leaflet-tooltip.stnlab{background:rgba(255,255,255,.95);border:1.5px solid var(--stn);color:var(--stn);
-  font-weight:800;font-size:11px;padding:1px 6px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.2);
-  white-space:nowrap;margin-left:2px}
-.leaflet-tooltip.stnlab:before{display:none}
-.draft{width:22px;height:22px;border-radius:99px;background:#fff;border:4px solid var(--ink);
-  box-shadow:0 0 0 6px rgba(20,23,26,.16)}
-.me{width:16px;height:16px;border-radius:50%;background:var(--me);border:3px solid #fff;
-  box-shadow:0 0 0 1.5px var(--me),0 1px 4px rgba(0,0,0,.4)}
-.coord .sw{border:0;background:none;color:var(--me);font-weight:700;font-size:11.5px;padding:0;text-decoration:underline}
-.leaflet-popup-content{margin:11px 13px;font-family:var(--sans);font-size:12.5px;min-width:190px}
-.leaflet-popup-content img{width:100%;border-radius:7px;margin-bottom:7px;display:block}
-.leaflet-popup-content .who{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:5px}
-.leaflet-tooltip{font-family:var(--sans);font-size:11.5px;font-weight:600}
-
-.modal{position:fixed;inset:0;z-index:2000;background:rgba(20,23,26,.55);
-  display:flex;align-items:center;justify-content:center;padding:16px}
-.modal .box{background:var(--card);border-radius:14px;max-width:640px;width:100%;max-height:86dvh;
-  overflow-y:auto;box-shadow:0 18px 50px rgba(0,0,0,.3)}
-.modal .bd{padding:18px}
-.modal h1{font-size:19px;margin:0 0 6px;letter-spacing:-.03em}
-.modal.join{background:rgba(20,23,26,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.modal.join .box{max-width:420px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-.modal.join .bd{padding:0}
-.jart{height:150px;display:block;line-height:0}
-.jbd{padding:20px 22px 22px}
-.jey{margin:0 0 6px;font-size:11.5px;font-weight:600;color:var(--mute)}
-.modal.join h1{font-size:21px;line-height:1.35;margin:0 0 8px;letter-spacing:-.03em}
-.jsub{margin:0 0 18px;font-size:13px;color:var(--mute);line-height:1.5}
-.jf{display:block;margin:0 0 12px}
-.jf>span{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin:0 0 5px}
-.jf>span i{font-style:normal;font-weight:400;color:var(--mute)}
-.jf input{width:100%;height:42px;font-size:14px}
-.jf input:focus,.jf input:focus-visible{outline:0;border-color:var(--ink2);box-shadow:0 0 0 3px rgba(20,23,26,.08);background:#fff}
-.jrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.jgo{height:46px;font-size:14.5px;margin-top:6px;border-radius:10px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3000;background:var(--ink);
-  color:#fff;padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:600;max-width:88vw;
-  box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
-.toast.on{opacity:1}
-.hidden{display:none !important}
-.shot{display:flex;gap:8px;border:1px solid var(--line2);border-radius:9px;padding:7px;margin-bottom:7px;background:#fff}
-.shot img{width:88px;height:60px;object-fit:cover;border-radius:5px;border:1px solid var(--line2);flex:none}
-.shot .c{flex:1;min-width:0;font-size:12px}
-.grid-lab{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.6)}
-.doc{background:#fff;color:#14171A;font-family:var(--sans);line-height:1.75;font-size:13.5px}
-.doc h1{font-size:21px;margin:0 0 4px;letter-spacing:-.03em;line-height:1.3}
-.doc .by{font-family:var(--mono);font-size:11.5px;color:#6B7076;margin-bottom:14px;
-  padding-bottom:10px;border-bottom:2px solid #333A41}
-.doc h2{font-size:12px;letter-spacing:.06em;margin:18px 0 7px;color:#333A41;
-  border-left:3px solid #333A41;padding-left:7px}
-.doc p{margin:0 0 8px}
-.doc figure{margin:0 0 12px}
-.doc figure img{width:100%;border:1px solid #DFDBD2;border-radius:6px;display:block}
-.doc figcaption{font-size:11.5px;color:#6B7076;margin-top:4px}
-.doc table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px}
-.doc th,.doc td{padding:5px 7px;border-bottom:1px solid #EDEAE3;text-align:left}
-.doc th{font-size:11px;color:#6B7076}
-.doc td.n{font-family:var(--mono);text-align:right}
-.doc .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;margin-bottom:10px}
-.doc .kv div span{color:#6B7076;font-size:11px;margin-right:5px}
-.doc .b{height:7px;background:#EDEAE3;border-radius:99px;overflow:hidden;margin:2px 0 6px}
-.doc .b i{display:block;height:100%;border-radius:99px}
-
-@media (max-width:860px){
-  .savebar{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.05)}
-  main{flex-direction:column}
-  #map{height:46dvh;flex:none}
-  .panel{width:100%;border-left:0;border-top:1px solid var(--line);flex:1;min-height:0}
-  .zoomer{bottom:12px}
-  .legend,.filtbar{display:none}
-  nav button{white-space:nowrap;padding:10px 12px 8px}
-  nav .tool{padding:0 8px;white-space:nowrap}
-}
-@media (max-width:480px){
-  header{padding:8px 12px}
-  .brand{font-size:18px}
-  nav button .n{display:none}
-  .chip{font-size:11px;padding:2px 8px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pickbar{position:absolute;z-index:700;top:12px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:13px;padding:7px 14px;border-radius:8px;text-align:center;width:max-content;max-width:calc(100% - 120px)}
+.pickbar small{display:block;font-size:12px;color:#d5deea!important}
+.filtbar{position:absolute;z-index:650;bottom:26px;right:10px;background:var(--navy);color:#fff;font-size:12.5px;padding:5px 11px;border-radius:8px;display:flex;gap:8px;align-items:center}
+.filtbar button{border:0;background:none;color:#fff;font-size:16px;line-height:1;padding:4px;cursor:pointer}
+.stn{width:13px;height:13px;border-radius:50%;background:var(--stn);border:3px solid #fff;box-shadow:0 0 0 1px var(--stn)}
+.draft{width:22px;height:22px;border-radius:99px;background:#fff;border:5px solid var(--tow);box-shadow:0 0 0 2px #fff,0 1px 5px #0006}
+.me{width:16px;height:16px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--me)}
+.leaflet-popup-content{margin:12px 14px;font:400 13px/1.55 var(--sans);min-width:190px}.leaflet-popup-content img{width:100%;border-radius:6px;margin-bottom:7px;display:block}.leaflet-popup-content .who{font-size:12px;color:var(--mute);margin-top:3px}
+.leaflet-tooltip{font:400 12.5px/1.5 var(--sans)}
+.grid-lab{font-size:12px;font-weight:600;color:#23262c;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.modal{position:fixed;inset:0;z-index:2000;background:#163a6b66;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:12px;max-width:680px;width:100%;max-height:88dvh;overflow-y:auto}.modal .bd{padding:22px 24px}
+.modal.join .box{max-width:420px}.modal.join .bd{padding:0}.jart{height:104px;line-height:0;overflow:hidden}.jbd{padding:20px 24px 24px}
+.modal.join h1{font-size:19px;line-height:1.4;font-weight:700;color:var(--navy);margin:0 0 5px}.jsub{margin:0 0 16px!important;font-size:13.5px;color:var(--mute)}
+.jf{display:block;margin:0 0 12px}.jf>span{display:block;font-size:13px;color:var(--ink2);margin:0 0 4px}.jf>span i{font-style:normal;color:var(--mute)}
+.jrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jgo{min-height:44px;margin-top:4px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:3000;background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;font-size:13.5px;max-width:88vw;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}.toast.on{opacity:1}
+.doc{background:#fff;color:#23262c;font:400 14px/1.7 var(--sans);word-break:keep-all}
+.doc h1{font-size:20px;color:#163a6b;margin:0 0 4px;line-height:1.35}.doc .by{font-size:12.5px;color:#6f7682;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #163a6b}
+.doc h2{font-size:15px;color:#163a6b;margin:18px 0 6px}.doc p{margin:0 0 8px}.doc figure{margin:0 0 10px}.doc figure img{width:100%;border-radius:6px;display:block}
+.doc table{width:100%;border-collapse:collapse;font-size:13px}.doc th,.doc td{padding:5px 7px;border-bottom:1px solid #e9edf2;text-align:left}.doc th{color:#6f7682;font-weight:400}
+.doc .kv{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px}.doc .kv div span{color:#6f7682;margin-right:6px}
+.doc .b{height:7px;background:#e9edf2;border-radius:9px;overflow:hidden;margin:2px 0 6px}.doc .b i{display:block;height:100%}
+@media(max-width:860px){.kb main{flex-direction:column;height:auto}#map{height:46dvh;min-height:300px;flex:none}.panel{width:100%;border-left:0;overflow:visible}.savebar{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--line)}.legend{display:none}.who2{flex:none}}
 </style>
+</head>
+<body class="kg">
 
-<header>
-  <div class="hbar">
-    <div class="brand"><small>한국지리 탐구</small>잘못 주차된 전동킥보드를 찾아라!</div>
-    <div class="hspace"></div>
-    <button class="chip" id="chipProj">과제코드 <b>—</b></button>
-    <button class="chip" id="chipMe">이름 <b>—</b></button>
-  </div>
-</header>
+<header class="kg-h"><div class="in">
+  <div class="up"><a href="https://ziriboy.github.io/kgeography/#l2-6">한국지리 탐구 · 2.6 자전거로 읽는 도시, 서울</a>
+    <span class="who2"><button id="chipProj">과제 코드</button><button id="chipMe">이름</button></span></div>
+  <h1>잘못 주차된 전동킥보드를 찾아라!</h1>
+  <p class="sub">우리 동네에서 잘못 세워진 킥보드는 어디에 몰려 있을까?</p>
+  <nav class="kg-t" role="tablist" aria-label="활동 단계">
+    <button role="tab" id="tabIn" aria-selected="true">1 기록하기</button>
+    <button role="tab" id="tabAn" aria-selected="false">2 분석하기</button>
+    <button role="tab" id="tabRep" aria-selected="false">3 보고서 쓰기</button>
+  </nav>
+</div></header>
 
-<nav role="tablist">
-  <button role="tab" id="tabIn" aria-selected="true"><span class="n">01</span>입력</button>
-  <button role="tab" id="tabAn" aria-selected="false"><span class="n">02</span>분석</button>
-  <button role="tab" id="tabRep" aria-selected="false"><span class="n">03</span>보고서</button>
-  <div class="navsp"></div>
-</nav>
-
+<div class="kg-m"><div class="kg-c kb">
 <main>
   <div id="map">
     <div class="mapctl">
@@ -338,7 +142,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
 
   <section class="panel" id="panelIn">
     <div class="sec">
-      <h2><span class="num">01</span>위치 정하기</h2>
+      <h2>위치 정하기</h2>
       <div class="row">
         <input type="text" id="qAddr" placeholder="장소·지하철역 검색">
         <button class="btn sm" id="btnAddr" style="flex:none">검색</button>
@@ -355,7 +159,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
     </div>
 
     <div class="sec">
-      <h2><span class="num">02</span>사진 올리기</h2>
+      <h2>사진 올리기</h2>
       <div class="drop">
         <input type="file" id="file" accept="image/*" capture="environment">
         <div class="big" id="dropTitle">사진 선택 · 촬영</div>
@@ -367,7 +171,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
     </div>
 
     <div class="sec">
-      <h2><span class="num">03</span>일시와 유형</h2>
+      <h2>일시와 유형</h2>
       <label class="f" for="dt">발견 일시</label>
       <input type="datetime-local" id="dt">
       <div style="height:12px"></div>
@@ -382,20 +186,34 @@ table.mini td.n{font-family:var(--mono);text-align:right}
     </div>
 
     <div class="sec">
-      <h2><span class="num">04</span>등록된 지점 <span id="cntAll" style="font-family:var(--mono);color:var(--mute)"></span></h2>
+      <h2>등록된 지점 <span id="cntAll" style="font-family:var(--mono);color:var(--mute)"></span></h2>
       <div class="row" style="margin-bottom:9px">
         <select id="filtWho"><option value="all">모든 학생</option><option value="me">내 것만</option></select>
         <select id="filtCat"><option value="all">모든 유형</option></select>
       </div>
       <div id="list"></div>
     </div>
+
+    <div class="sec">
+      <h2>기록 내보내기</h2>
+      <p class="hint">기록은 이 기기에만 저장됩니다. 조사가 끝나면 파일로 저장해 선생님이나 모둠 친구에게 보내세요.</p>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="btnExp" disabled>파일로 저장</button>
+      <button class="btn ghost hidden" id="btnShare" disabled>보내기</button></div>
+    </div>
   </section>
 
   <section class="panel hidden" id="panelAn">
+    <div class="sec">
+      <h2>기록 모으기</h2>
+      <p class="hint">친구들이 보낸 기록 파일을 불러오면 한 지도에 모입니다. 여러 파일을 한꺼번에 고를 수 있습니다.</p>
+      <div class="row" style="margin-top:8px"><label class="btn filebtn">파일 불러오기<input type="file" id="imp" accept=".txt,.json,text/plain,application/json" multiple></label>
+      <button class="btn ghost" id="btnExpAll">모은 기록 저장</button></div>
+      <div id="who" class="hint" style="margin-top:8px"></div>
+    </div>
     <div class="sec" id="gateBox"></div>
 
     <div class="sec">
-      <h2><span class="num">05</span>무엇이, 언제</h2>
+      <h2>문제 유형과 시간</h2>
       <div class="stats" id="statBox"></div>
       <table class="ctab"><thead><tr><th>구분</th><th>유형</th><th>지점</th></tr></thead><tbody id="ctab"></tbody></table>
       <div class="sm2" style="margin-top:5px">한 지점에서 여러 유형을 고를 수 있어 유형별 합이 전체보다 클 수 있습니다. 유형을 누르면 그 유형만 지도에 남습니다.</div>
@@ -404,7 +222,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
     </div>
 
     <div class="sec">
-      <h2><span class="num">06</span>히트맵</h2>
+      <h2>히트맵</h2>
       <div class="hint" style="margin-bottom:8px">밀집 정도를 색으로 봅니다. 지점 수가 적으면 색이 흩어져 보이니, 반경을 키우고 지도를 축소해서 보세요.</div>
       <button class="btn ghost wide" id="btnHeat">히트맵 켜기</button>
       <div class="row" style="margin-top:9px">
@@ -417,7 +235,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
     </div>
 
     <div class="sec">
-      <h2><span class="num">07</span>격자 집계</h2>
+      <h2>격자 집계</h2>
       <div class="hint" style="margin-bottom:8px">지도를 같은 크기의 칸으로 나누고 칸마다 몇 건인지 셉니다.</div>
       <div class="segs" id="gridSegs">
         <button data-g="0" class="on">격자 끄기</button>
@@ -436,7 +254,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
 
   <section class="panel hidden" id="panelRep">
     <div class="sec">
-      <h2><span class="num">08</span>보고서 쓰기</h2>
+      <h2>보고서 쓰기</h2>
       <label class="f" for="rTitle">제목</label>
       <input type="text" id="rTitle" placeholder="예: 신촌역 일대 전동킥보드 주차 실태">
       <p class="hint" style="margin:8px 0 0"><b>조사 목적</b> 우리 동네에서 전동킥보드가 어디에, 어떻게 잘못 세워져 있는지 찾고, 그 까닭과 해결 방법을 생각해 본다.</p>
@@ -451,7 +269,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
     </div>
 
     <div class="sec">
-      <h2><span class="num">09</span>완성본</h2>
+      <h2>완성본</h2>
       <button class="btn wide ghost" id="btnPrev">미리보기</button>
       <div class="row" style="margin-top:7px">
         <button class="btn sm" id="btnPdf">PDF로 저장</button>
@@ -459,7 +277,7 @@ table.mini td.n{font-family:var(--mono);text-align:right}
       </div>
     </div>
   </section>
-</main>
+</main></div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -486,30 +304,53 @@ const ADM_RAW = "서울특별시^종로구~사직동|37.5741|126.9701,삼청동|
 
 const HAS_SHARED = typeof window.storage !== 'undefined' && !!window.storage;
 const Store = (()=>{
-  const mem=new Map();
+  const mem=new Map(), P='pkb__';
   const ls=(()=>{ try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t'); return localStorage; }catch(e){ return null; } })();
-  const K=k=>'pkb__'+k;
+  /* 사진까지 담으므로 용량이 큰 IndexedDB에 저장한다. 예전에 localStorage에 둔 기록은 처음 열 때 옮긴다. */
+  const req=r=>new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+  const done=t=>new Promise((res,rej)=>{ t.oncomplete=()=>res(true); t.onerror=t.onabort=()=>rej(t.error); });
+  const ready=(async()=>{
+    if(HAS_SHARED||!window.indexedDB) return null;
+    try{
+      const o=indexedDB.open('kg-kickboard',1);
+      o.onupgradeneeded=()=>o.result.createObjectStore('kv');
+      const db=await req(o);
+      if(ls){
+        const old=[]; for(let i=0;i<ls.length;i++){ const k=ls.key(i); if(k.startsWith(P)) old.push(k); }
+        if(old.length){ const t=db.transaction('kv','readwrite'), st=t.objectStore('kv');
+          old.forEach(k=>st.put(ls.getItem(k),k.slice(P.length))); await done(t); old.forEach(k=>ls.removeItem(k)); }
+      }
+      return db;
+    }catch(e){ return null; }
+  })();
   return {
     async get(k, shared=false){
       if(HAS_SHARED){ try{ const r=await window.storage.get(k,shared); return r?r.value:null; }catch(e){ return null; } }
-      if(ls) return ls.getItem(K(k));
-      return mem.has(k)?mem.get(k):null;
+      const db=await ready;
+      if(db){ const v=await req(db.transaction('kv').objectStore('kv').get(k)); return v==null?null:v; }
+      return mem.has(k)?mem.get(k):(ls?ls.getItem(P+k):null);
     },
     async set(k,v,shared=false){
       if(HAS_SHARED){ await window.storage.set(k,v,shared); return true; }
-      if(ls){ try{ ls.setItem(K(k),v); return true; }catch(e){ toast('저장 공간이 가득 찼습니다'); return false; } }
+      const db=await ready;
+      try{
+        if(db){ const t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); await done(t); return true; }
+        if(ls){ ls.setItem(P+k,v); return true; }
+      }catch(e){ toast('저장 공간이 부족해 저장하지 못했습니다'); return false; }
       mem.set(k,v); return true;
     },
     async del(k,shared=false){
       if(HAS_SHARED){ try{ await window.storage.delete(k,shared); }catch(e){} return; }
-      if(ls){ ls.removeItem(K(k)); return; }
-      mem.delete(k);
+      const db=await ready;
+      if(db){ const t=db.transaction('kv','readwrite'); t.objectStore('kv').delete(k); await done(t); return; }
+      if(ls) ls.removeItem(P+k); mem.delete(k);
     },
     async list(prefix,shared=false){
       if(HAS_SHARED){ try{ const r=await window.storage.list(prefix,shared); return (r&&r.keys)||[]; }catch(e){ return []; } }
-      const out=[];
-      if(ls){ for(let i=0;i<ls.length;i++){ const k=ls.key(i); if(k.startsWith(K(prefix))) out.push(k.slice(5)); } return out; }
-      for(const k of mem.keys()) if(k.startsWith(prefix)) out.push(k);
+      const db=await ready;
+      if(db) return (await req(db.transaction('kv').objectStore('kv').getAllKeys())).filter(k=>k.startsWith(prefix));
+      const out=[...mem.keys()].filter(k=>k.startsWith(prefix));
+      if(ls) for(let i=0;i<ls.length;i++){ const k=ls.key(i); if(k.startsWith(P+prefix)) out.push(k.slice(P.length)); }
       return out;
     }
   };
@@ -531,11 +372,11 @@ const LEGACY={T3:{id:'T3',tow:true,label:'버스·택시 타는 곳 앞'},T6:{id
 const ALIAS={W4:'W3'};
 const CAT={}; CATS.forEach(c=>CAT[c.id]=c); Object.assign(CAT,LEGACY);
 const CATS_T=CATS.filter(c=>c.tow), CATS_W=CATS.filter(c=>!c.tow);
-const COL_N='#2B3338';
+const COL_N='#163a6b';
 const AIM='우리 동네에서 전동킥보드가 어디에, 어떻게 잘못 세워져 있는지 찾고, 그 까닭과 해결 방법을 생각해 본다.';
 function inInput(){ return !$('#panelIn').classList.contains('hidden'); }
 function tagHTML(c){ return inInput()?'':`<span class="tag" style="background:${c.tow?COL_T:COL_W}">${c.tow?'견인':'방해'}</span>`; }
-const COL_T='#D93B2B', COL_W='#DE8A2C';
+const COL_T='#b64f16', COL_W='#4f79b3';
 const OLD_MAP={A1:'T1',A2:'T2',A3:'T3',A4:'T4',A5:'T5',A6:'T6',B1:'W1',B2:'W2',B3:'W3',B4:'W4',B5:'W5',B6:'W6'};
 
 /* ── 지역 ── */
@@ -967,7 +808,7 @@ $('#btnSave').onclick=async ()=>{
        name:state.me.name,klass:state.me.klass,created:new Date().toISOString()};
   rec.lat=state.draft.lat; rec.lng=state.draft.lng; rec.src=state.draft.src||'manual';
   rec.ts=new Date(dt).toISOString(); rec.cats=cats; rec.updated=new Date().toISOString();
-  if(state.draft.photo){ await Store.set(kPho(rec.id),state.draft.photo,true); rec.hasPhoto=true; }
+  if(state.draft.photo&&await Store.set(kPho(rec.id),state.draft.photo,true)) rec.hasPhoto=true;
   if(!was) state.entries.push(rec);
   await saveMine();
   drawEntries(); renderList(); resetForm();
@@ -980,7 +821,7 @@ async function saveMine(){
     .map(({id,sid,name,klass,lat,lng,ts,cats,src,hasPhoto,created,updated})=>
       ({id,sid,name,klass,lat,lng,ts,cats,src,hasPhoto,created,updated}));
   await Store.set(kStu(state.me.sid),
-    JSON.stringify({sid:state.me.sid,name:state.me.name,klass:state.me.klass,entries:mine}),true);
+    JSON.stringify({sid:state.me.sid,name:state.me.name,klass:state.me.klass,at:new Date().toISOString(),entries:mine}),true);
 }
 window.editEntry=id=>{
   const e=state.entries.find(x=>x.id===id); if(!e||e.sid!==state.me.sid) return;
@@ -998,7 +839,7 @@ window.editEntry=id=>{
     $('#photoBox').classList.remove('hidden'); $('#exif').className='exif';
     $('#exif').textContent='기존 사진 · 바꾸려면 새 사진을 고르세요'; }});
   map.setView([e.lat,e.lng],18);
-  $('#panelIn').scrollTop=0;
+  $('#panelIn').scrollTop=0; if(innerWidth<861) $('#map').scrollIntoView();
   toast('수정 모드입니다');
 };
 window.delEntry=async id=>{
@@ -1015,7 +856,7 @@ function renderList(){
   const box=$('#list'), fw=$('#filtWho').value;
   const rows=state.entries.filter(e=>passFilter(e)&&(fw==='all'||e.sid===state.me.sid))
     .sort((a,b)=>(b.updated||b.ts).localeCompare(a.updated||a.ts));
-  $('#cntAll').textContent=`${rows.length} / ${state.entries.length}건`;
+  $('#cntAll').textContent=`${rows.length} / ${state.entries.length}건`; renderWho();
   if(!rows.length){ box.innerHTML='<div class="empty">보여 줄 지점이 없습니다.<br>사진을 올리고 위치를 찍어 첫 지점을 만들어 보세요.</div>'; return; }
   box.innerHTML=rows.map(e=>{
     const own=e.sid===state.me.sid;
@@ -1066,6 +907,78 @@ async function syncAll(){
   state.entries=all;
   drawEntries(); renderList(); renderAnalysis();
 }
+/* ── 기록 파일: 내보내기와 모으기 ── */
+async function packFile(all){
+  const keys=all?await Store.list(`pkb:${state.proj}:s:`,true):[kStu(state.me.sid)];
+  const students=[], photos={};
+  for(const k of keys){
+    const raw=await Store.get(k,true); if(!raw) continue;
+    const o=JSON.parse(raw); if(!(o.entries||[]).length) continue;
+    students.push(o);
+    /* 모은 기록에는 사진을 넣지 않는다(파일이 너무 커짐) */
+    if(!all) for(const e of o.entries) if(e.hasPhoto){ const d=await Store.get(kPho(e.id),true); if(d) photos[e.id]=d; }
+  }
+  const nm=all?'모은기록':[state.me.klass,state.me.name].filter(Boolean).join('_');
+  return new File([JSON.stringify({app:'kg-kickboard',v:1,proj:state.projLabel,at:new Date().toISOString(),students,photos})],
+    `킥보드기록_${(state.projLabel+'_'+nm).replace(/[^\w가-힣-]+/g,'_')}.txt`,{type:'text/plain'});
+}
+const LAB=new Set(CATS.map(c=>c.id).concat(Object.keys(LEGACY),Object.keys(ALIAS)));
+const okId=x=>typeof x==='string'&&/^[\w가-힣-]{1,80}$/.test(x);
+function cleanEntry(e,st){
+  const lat=+e.lat,lng=+e.lng,t=new Date(e.ts);
+  if(!okId(e.id)||!(lat>30&&lat<45&&lng>120&&lng<135)||isNaN(t)) return null;
+  const cats=(Array.isArray(e.cats)?e.cats:[]).filter(c=>LAB.has(c));
+  return {id:e.id,sid:st.sid,name:st.name,klass:st.klass,lat,lng,ts:t.toISOString(),cats,
+    src:e.src==='exif'?'exif':'manual',hasPhoto:false,created:String(e.created||''),updated:String(e.updated||'')};
+}
+async function importFiles(files){
+  let add=0,same=0,bad=0;
+  for(const f of files){
+    try{
+      const o=JSON.parse(await f.text());
+      if(o.app!=='kg-kickboard'||!Array.isArray(o.students)) throw 0;
+      for(const s0 of o.students){
+        if(!okId(s0.sid)){ bad++; continue; }
+        if(s0.sid===state.me.sid){ same++; continue; }
+        const st={sid:s0.sid,name:String(s0.name||'이름 없음').slice(0,30),klass:String(s0.klass||'').slice(0,30),at:String(s0.at||o.at||'')};
+        const old=await Store.get(kStu(st.sid),true), was=old?JSON.parse(old):null;
+        /* 같은 사람의 기록은 나중에 저장한 것을 쓴다. 사진만 새로 온 경우에는 사진을 채운다 */
+        const newer=!was||st.at>(was.at||'');
+        st.entries=(newer?(s0.entries||[]).map(e=>cleanEntry(e,st)).filter(Boolean):was.entries);
+        if(!newer) st.at=was.at;
+        for(const e of st.entries){
+          const d=(o.photos||{})[e.id];
+          if(typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d)){ if(await Store.set(kPho(e.id),d,true)) e.hasPhoto=true; }
+          else if(was&&was.entries.some(x=>x.id===e.id&&x.hasPhoto)) e.hasPhoto=true;
+        }
+        if(!await Store.set(kStu(st.sid),JSON.stringify(st),true)) return;
+        newer?add++:same++;
+      }
+    }catch(e){ bad++; }
+  }
+  await syncAll();
+  if(state.entries.length) map.fitBounds(L.latLngBounds(state.entries.map(e=>[e.lat,e.lng])).pad(0.3));
+  toast(add?`${add}명의 기록을 모았습니다${bad?` · 읽지 못한 것 ${bad}개`:''}`:bad?'기록 파일이 아니거나 읽을 수 없습니다':'이미 모은 기록입니다');
+}
+$('#imp').onchange=async ev=>{ await importFiles([...ev.target.files]); ev.target.value=''; };
+$('#btnExp').onclick=async ()=>{ const f=await packFile(false); dl(f,f.name); toast('기록 파일을 저장했습니다'); };
+$('#btnExpAll').onclick=async ()=>{ const f=await packFile(true); dl(f,f.name); toast('모은 기록을 사진 없이 저장했습니다'); };
+const canShare=(()=>{ try{ return !!navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.txt',{type:'text/plain'})]}); }catch(e){ return false; } })();
+if(canShare) $('#btnShare').classList.remove('hidden');
+$('#btnShare').onclick=async ()=>{ const f=await packFile(false); try{ await navigator.share({files:[f],title:'킥보드 기록'}); }catch(e){ if(e.name!=='AbortError'){ dl(f,f.name); } } };
+window.dropStudent=async sid=>{
+  const mine=state.entries.filter(e=>e.sid===sid); if(!mine.length||!confirm(`${mine[0].name}의 기록을 이 지도에서 뺄까요?`)) return;
+  for(const e of mine) if(e.hasPhoto) await Store.del(kPho(e.id),true);
+  await Store.del(kStu(sid),true); await syncAll();
+};
+function renderWho(){
+  if(!state.me) return;
+  const by={}; state.entries.forEach(e=>{ (by[e.sid]=by[e.sid]||{n:0,name:e.name,klass:e.klass}).n++; });
+  const L0=Object.entries(by), me=state.me.sid;
+  $('#btnExp').disabled=$('#btnShare').disabled=!by[me]; $('#btnExpAll').disabled=!L0.length;
+  $('#who').innerHTML=L0.map(([k,o])=>`<span class="pn">${esc(o.klass?o.klass+' ':'')}${esc(o.name)} ${o.n}곳${k===me?'':` <button onclick="dropStudent('${esc(k)}')" aria-label="${esc(o.name)}의 기록 빼기">×</button>`}</span>`).join('');
+}
+
 /* 함께 쓰기 모드에서는 친구들의 기록을 저절로 불러옴 */
 if(HAS_SHARED) setInterval(()=>{ if(state.me&&!document.hidden) syncAll(); },45000);
 
@@ -1126,9 +1039,9 @@ function timeChart(hb){
     <text x="${L-6}" y="${y(v)+3.5}" text-anchor="end" font-size="9.5" fill="#8A9296">${Number.isInteger(v)?v:''}</text>`; });
   [0,6,12,18,24].forEach(h=>{ const xx=L+h/24*(W-L-Rm);
     g+=`<text x="${xx}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#8A9296">${h}시</text>`; });
-  const dots=hb.map((v,i)=>v?`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#2B3338"><title>${i*2}~${i*2+2}시 ${v}건</title></circle>`:'').join('');
+  const dots=hb.map((v,i)=>v?`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#163a6b"><title>${i*2}~${i*2+2}시 ${v}건</title></circle>`:'').join('');
   return `<svg class="tchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="두 시간 단위 시간대별 건수">${g}
-    <polyline points="${pts}" fill="none" stroke="#2B3338" stroke-width="1.8" stroke-linejoin="round"/>${dots}</svg>
+    <polyline points="${pts}" fill="none" stroke="#163a6b" stroke-width="1.8" stroke-linejoin="round"/>${dots}</svg>
     <div class="sm2" style="text-align:right;margin:2px 0 0">두 시간 단위 · 세로축 건수</div>`;
 }
 function renderAnalysis(){
@@ -1187,7 +1100,7 @@ function makeHeat(fit){
   if(!pts.length){ $('#heatMsg').textContent='그릴 지점이 없습니다.'; return; }
   heatLayer=L.heatLayer(pts,{radius:+$('#heatR').value,blur:+$('#heatB').value,max:1.0,
     minOpacity:0.45,maxZoom:17,
-    gradient:{0.2:'#2C6E6A',0.45:'#7FB069',0.65:'#F5C518',0.85:'#DE8A2C',1:'#D93B2B'}}).addTo(map);
+    gradient:{0.2:'#f5c48c',0.45:'#eda25c',0.7:'#d9772f',1:'#94380a'}}).addTo(map);
   if(fit) map.fitBounds(L.latLngBounds(pts.map(p=>[p[0],p[1]])).pad(0.3));
   $('#heatMsg').innerHTML = pts.length<20
     ? `지점이 ${pts.length}건이라 색이 흩어져 보일 수 있습니다. 반경을 키우거나 <b>−</b> 로 지도를 축소해 보세요.`
@@ -1216,7 +1129,7 @@ function drawGrid(size){
   const list=Object.values(cells).sort((a,b)=>b.n-a.n);
   const mx=list[0].n;
   const scale=v=>{ const t=v/mx;
-    return t>0.75?'#D93B2B':t>0.5?'#DE8A2C':t>0.25?'#F5C518':'#7FB069'; };
+    return t>0.75?'#94380a':t>0.5?'#c2571a':t>0.25?'#e08f4b':'#eeb47a'; };
   for(const c of list){
     const b=[[c.gy*dLat,c.gx*dLng],[(c.gy+1)*dLat,(c.gx+1)*dLng]];
     L.rectangle(b,{color:scale(c.n),weight:1.2,fillColor:scale(c.n),
@@ -1229,7 +1142,7 @@ function drawGrid(size){
   const top3=list.slice(0,3).reduce((a,c)=>a+c.n,0);
   $('#gridOut').innerHTML=`
     <div class="stats">
-      <div class="stat"><div class="v">${occupied}</div><div class="k">지점이 있는 칸</div></div>
+      <div class="stat"><div class="v">${occupied}</div><div class="k">기록이 있는 칸</div></div>
       <div class="stat"><div class="v" style="color:${COL_T}">${mx}</div><div class="k">가장 많은 칸</div></div>
       <div class="stat"><div class="v">${Math.round(top3/n*100)}<span style="font-size:12px">%</span></div><div class="k">상위 3칸 집중도</div></div>
     </div>
@@ -1473,15 +1386,15 @@ async function captureMap(){
       src.forEach(e=>{ const k=Math.floor(e.lng/dLng)+','+Math.floor(e.lat/dLat);
         cells[k]=cells[k]||{gx:Math.floor(e.lng/dLng),gy:Math.floor(e.lat/dLat),n:0}; cells[k].n++; });
       const vals=Object.values(cells), mx=Math.max(...vals.map(c=>c.n));
-      const sc=v=>{const t=v/mx; return t>0.75?'#D93B2B':t>0.5?'#DE8A2C':t>0.25?'#F5C518':'#7FB069';};
-      ctx.font='700 12px ui-monospace, monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      const sc=v=>{const t=v/mx; return t>0.75?'#94380a':t>0.5?'#c2571a':t>0.25?'#e08f4b':'#eeb47a';};
+      ctx.font='700 12px Pretendard, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
       for(const c of vals){
         const [x1,y1]=P([(c.gy+1)*dLat, c.gx*dLng]);
         const [x2,y2]=P([c.gy*dLat, (c.gx+1)*dLng]);
         ctx.fillStyle=sc(c.n); ctx.globalAlpha=0.18+0.42*(c.n/mx);
         ctx.fillRect(x1,y1,x2-x1,y2-y1); ctx.globalAlpha=1;
         ctx.strokeStyle=sc(c.n); ctx.lineWidth=1.2; ctx.strokeRect(x1,y1,x2-x1,y2-y1);
-        ctx.fillStyle='#fff'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=3;
+        ctx.fillStyle='#23262c'; ctx.shadowColor='#fff'; ctx.shadowBlur=4;
         ctx.fillText(String(c.n),(x1+x2)/2,(y1+y2)/2); ctx.shadowBlur=0;
       }
     }
@@ -1584,9 +1497,9 @@ function buildDoc(r){
     </div>`);
   if(r.mapImg) parts.push(H('지도')+`<figure><img src="${r.mapImg}" alt="조사 지도"></figure>`);
   parts.push(H('유형별 분포')
-    +(barRow(CATS_T,'#D93B2B')||'<p style="font-size:12.5px;color:#6B7076">견인 대상 유형 없음</p>')
+    +(barRow(CATS_T,COL_T)||'<p style="font-size:12.5px;color:#6B7076">견인 대상 유형 없음</p>')
     +'<div style="height:6px"></div>'
-    +(barRow(CATS_W,'#DE8A2C')||'<p style="font-size:12.5px;color:#6B7076">보행 방해 유형 없음</p>'));
+    +(barRow(CATS_W,COL_W)||'<p style="font-size:12.5px;color:#6B7076">보행 방해 유형 없음</p>'));
   if(rows.length) parts.push(H('공간 분석 결과')
     +`<table>${rows.map(x=>`<tr><th style="width:26%">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('')}</table>`);
   parts.push(H('분석 결과')+`<p>${esc(r.text||'').replace(/\n/g,'<br>')}</p>`);
@@ -1713,8 +1626,8 @@ const JOIN_ART=`<svg viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice" 
   <rect x="226" y="60" width="26" height="24" fill="none"/>
   <g fill="#fff" opacity=".9"><rect x="238" y="62" width="4" height="20"/><rect x="246" y="62" width="4" height="20"/><rect x="230" y="62" width="4" height="20"/></g>
   <g stroke="#fff" stroke-width="2.5">
-    <circle cx="121" cy="70" r="7" fill="#C8362B"/><circle cx="263" cy="76" r="7" fill="#C8362B"/><circle cx="196" cy="66" r="7" fill="#D9822B"/>
-    <circle cx="351" cy="60" r="7" fill="#D9822B"/><circle cx="62" cy="76" r="7" fill="#D9822B"/><circle cx="300" cy="72" r="7" fill="#C8362B"/>
+    <circle cx="121" cy="70" r="7" fill="#b64f16"/><circle cx="263" cy="76" r="7" fill="#b64f16"/><circle cx="196" cy="66" r="7" fill="#4f79b3"/>
+    <circle cx="351" cy="60" r="7" fill="#4f79b3"/><circle cx="62" cy="76" r="7" fill="#4f79b3"/><circle cx="300" cy="72" r="7" fill="#b64f16"/>
   </g>
   <circle cx="160" cy="96" r="18" fill="#2F6FD1" opacity=".14"/><circle cx="160" cy="96" r="6.5" fill="#2F6FD1" stroke="#fff" stroke-width="3"/>
 </svg>`;
@@ -1726,7 +1639,7 @@ async function boot(){
   const d=modal(`<div class="jart" aria-hidden="true">${JOIN_ART}</div>
     <div class="jbd">
       <h1>우리 동네 킥보드 지도,<br>함께 만들어요</h1>
-      <p class="jsub">같은 과제 코드를 넣은 친구들의 기록이 한 지도에 모입니다.</p>
+      <p class="jsub">기록은 이 기기에 저장됩니다. 조사가 끝난 뒤 기록 파일을 모으면 한 지도가 됩니다.</p>
       <label class="jf"><span>과제 코드</span>
         <input type="text" id="iProj" placeholder="3학년2반-킥보드" value="${esc(me?me.proj:'')}" autocomplete="off"></label>
       <div class="jrow">
@@ -1744,8 +1657,8 @@ async function boot(){
     const sid = me&&me.name===n&&me.proj===p ? me.sid : `${slug(n)}-${Math.random().toString(36).slice(2,6)}`;
     state.me={sid,name:n,klass:d.querySelector('#iKlass').value.trim()};
     await Store.set('pkb:me',JSON.stringify({sid,name:n,klass:state.me.klass,proj:p}),false);
-    $('#chipProj').innerHTML=`과제 <b>${esc(p)}</b>`;
-    $('#chipMe').innerHTML=`<b>${esc(n)}</b>${state.me.klass?' · '+esc(state.me.klass):''}`;
+    $('#chipProj').textContent=p;
+    $('#chipMe').textContent=n+(state.me.klass?' · '+state.me.klass:'');
     d.remove();
     await syncAll();
     if(state.entries.length) map.fitBounds(L.latLngBounds(state.entries.map(e=>[e.lat,e.lng])).pad(0.3));
@@ -1754,7 +1667,7 @@ async function boot(){
     if(r){ try{ const o=JSON.parse(r);
       $('#report').value=o.text||''; $('#rTitle').value=o.title||'';
       $('#rSug').value=o.sug||''; checkReport(); }catch(e){} }
-    toast(`${n} 님, 시작합니다`);
+    
   };
   d.querySelector('#iGo').onclick=go;
   d.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }));
@@ -1763,3 +1676,5 @@ async function boot(){
 $('#chipProj').onclick=$('#chipMe').onclick=boot;
 boot();
 </script>
+</body>
+</html>
