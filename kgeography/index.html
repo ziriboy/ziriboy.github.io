@@ -4,7 +4,7 @@
 <meta name="description" content="고등학교 한국지리 탐구 40차시 수업 자료">
 <meta property="og:title" content="한국지리 탐구"><meta property="og:description" content="고등학교 한국지리 탐구 40차시 수업 자료"><meta property="og:image" content="https://ziriboy.github.io/kgeography/img/u4.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="kgm.css?v=20270102232128">
+<link rel="stylesheet" href="kgm.css?v=20270102232429">
 <style>
 :root{color-scheme:light;--ink:#1b1f27;--ink2:#373b43;--mid:#666c76;--line:#e0e4e9;--c:#1f4f8f;--d:#163a6b;--l:#d5e1f0;--w:#f2f6fb;--a:#d0661f}
 *{box-sizing:border-box;min-width:0}
@@ -238,7 +238,7 @@ function unit(i){const u=D.units[i-1];let k=0;
  const P=D.pj[i];
  if(P)gr.push(`<section class="z-rg"><div><h2 class="f">대단원 평가와 프로젝트</h2></div><div class="r"><div class="z-ls1" style="grid-template-columns:minmax(0,1fr)"><h3><a class="z-lk" href="${P[2]}" ${ext}>${e(P[0])}</a></h3><p class="ds" style="grid-column:1">${e(P[1])}</p></div></div></section>`);
  let q=0;const sd=u.g.map(([g,n])=>`<p>${e(g)}</p><nav aria-label="${e(g)}">${u.L.slice(q,q+=n).map(l0=>{const l=by[l0.n];return l.u?`<a ${url(l)}>${l.n} ${e(l.t)}</a>`:''}).join('')}</nav>`).join('');
- $('v-unit').innerHTML=`<div class="z-wrap z-ls z-un"><aside>${sd}</aside><article><div class="kgm"><header class="hd"><p class="lab"><span>${i}단원</span></p><h1 class="ttl">${e(u.name)}</h1></header><div class="ov"><div class="r"><div class="lab">단원 소개</div><div class="bg"><p>${e(u.in)}</p></div></div><div class="r"><div class="lab">핵심 아이디어</div><div class="bg"><p>${e(u.idea)}</p></div></div></div></div><div class="z-up" style="background-image:url(img/u${i}.jpg)${{1:';background-position:center 45%',2:';background-position:center 40%',5:';background-position:center 60%'}[i]||''}" role="img" aria-label="${UP[i]}"></div>${gr.join('')}</article></div>`}
+ $('v-unit').innerHTML=`<div class="z-wrap z-ls z-un"><aside>${sd}</aside><article><div class="kgm"><header class="hd"><p class="lab"><span>${i}단원</span></p><h1 class="ttl">${e(u.name)}</h1></header><div class="ov"><div class="r"><div class="lab">단원 소개</div><div class="bg"><p>${e(u.in)}</p></div></div><div class="r"><div class="lab">핵심 아이디어</div><div class="bg"><p>${e(u.idea)}</p></div></div></div></div>${gr.join('')}</article></div>`}
 // 자료실
 $('ap2').innerHTML=all.flatMap(l=>by[l.n].a.map(a=>`<a href="${e(a[0])}" ${ext}><b>${l.n}</b><span>${e(a[1])}</span></a>`)).join('');
 const C=["땅의 모습과 변화","인구·가구·사회","경제·산업·상권","환경·기후·에너지","교통·이동·접근성","해양·영토·국경","북한·통일","관광·여가·생활","농업·식품·1차산업"];
@@ -266,5 +266,5 @@ addEventListener('hashchange',route);route(true);
 </body></html>
 
 <script>/* 새 버전이 올라오면 스스로 바꾼다 */
-(function(){var V='20270102232128';function ck(){fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(n===V||!/^\d{14}$/.test(n)||location.search==='?v='+n)return;location.replace(location.pathname+'?v='+n+location.hash)}).catch(function(){})}
+(function(){var V='20270102232429';function ck(){fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(n===V||!/^\d{14}$/.test(n)||location.search==='?v='+n)return;location.replace(location.pathname+'?v='+n+location.hash)}).catch(function(){})}
 ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()});})();</script>
