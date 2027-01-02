@@ -43,6 +43,7 @@ sup{line-height:0}sup a{text-decoration:none;font-weight:600;padding:0 1px}
 <p class="sub" id="ld">이 음식은 어떤 지역과 사람, 환경을 연결할까?</p>
 </div></header>
 <main class="kg-m">
+<section class="kg-c" id="ft"><h2>사물 따라가기</h2><p style="margin-top:6px">지리학에는 물건 하나를 골라 그것이 만들어져 나에게 오기까지의 길을 따라가는 사물 따라가기(Follow the Things)라는 연구 방법이 있다. 지리학자 하비(Harvey)는 학생들에게 아침에 먹은 음식이 어디에서 왔는지 추적해 보라고 권하였다. 쿡(Cook)은 영국의 슈퍼마켓에 놓인 파파야를 자메이카의 농장까지 따라가며, 파파야를 기르는 사람과 먹는 사람이 서로 모르는 채 연결되어 있음을 보여 주었다.</p></section>
 <section class="kg-c">
 <h2>내가 먹는 음식은 어느 지역에서 왔을까?</h2><p class="d">포장지를 올리면 정해진 여섯 항목을 포장지에 있는 정보로 정리합니다. 포장지에 없는 내용은 ‘알 수 없음’으로 나옵니다.</p>
 <div class="ask" style="margin-top:12px">
@@ -116,7 +117,7 @@ function prep(){
  const A=R.answers||(R.answers={});for(const k in A)if(A[k]&&A[k].info&&!inL(A[k].info))A[k]=null;
  RT=arr(R.route).filter(n=>n&&n.place&&STEP.includes(n.step)&&inP(n.place)).sort((a,b)=>STEP.indexOf(a.step)-STEP.indexOf(b.step))}
 function show(){
- $('items').hidden=!!R;$('out').hidden=!R;if(!R)return;prep();$('nm').textContent=R.name||'이름을 알 수 없는 식품';list();marks();
+ $('items').hidden=$('ft').hidden=!!R;$('out').hidden=!R;if(!R)return;prep();$('nm').textContent=R.name||'이름을 알 수 없는 식품';list();marks();
  let k=0;$('ct').innerHTML='<thead><tr><th></th><th>단계</th><th>지역</th><th>포장지에 있는 정보</th></tr></thead><tbody>'+STEP.flatMap(t=>{const r=RT.filter(n=>n.step===t);return r.length?r.map(n=>`<tr><td><b class="n">${++k}</b></td><td>${t}</td><td>${esc(n.place)}</td><td>${esc(n.info||'')}</td></tr>`):t==='원료'?[]:[`<tr><td></td><td>${t}</td><td>${NA}</td><td></td></tr>`]}).join('')+'</tbody>';
  draw();
  const C=RT.map(loc).filter(Boolean),q=Math.PI/180;let d=0;for(let i=1;i<C.length;i++){const[a,b]=C[i-1],[c,e]=C[i],h=Math.sin((e-b)*q/2)**2+Math.cos(b*q)*Math.cos(e*q)*Math.sin((c-a)*q/2)**2;d+=12742*Math.asin(Math.sqrt(h))}
