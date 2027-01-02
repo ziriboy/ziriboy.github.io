@@ -95,7 +95,7 @@ function loc(n){
   for(const w of p){const m=Object.keys(GZ).filter(z=>z.split(' ')[1]===w);if(m.length===1)return GZ[m[0]]}}
  const a=Number(n.lng),b=Number(n.lat);return n.lng!=null&&n.lat!=null&&isFinite(a)&&isFinite(b)&&Math.abs(b)<=85&&Math.abs(a)<=180?[a,b]:null}
 function draw(){
- const W=520,H=560,P=[];arr(R.nodes).forEach((n,i)=>{const c=loc(n);if(c){const q=P.find(x=>Math.hypot(x.c[0]-c[0],x.c[1]-c[1])<.04);q?q.i.push(i+1):P.push({c,i:[i+1],t:String(n.place||'').split(' ').slice(-1)[0]});}});
+ const W=520,H=560,P=[];arr(R.nodes).forEach((n,i)=>{const c=loc(n);if(c){const q=P.find(x=>Math.hypot(x.c[0]-c[0],x.c[1]-c[1])<.04);q?q.i.push(i+1):P.push({c,i:[i+1],t:String(n.place||'').trim().split(/\s+/).slice(/구$/.test(n.place||'')?-2:-1).join(' ')});}});
  const S=$('map');S.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const inK=P.every(p=>p.c[0]>124&&p.c[0]<132&&p.c[1]>32.9&&p.c[1]<38.8);
  let x0,x1,y0,y1;if(P.length){x0=Math.min(...P.map(p=>p.c[0]));x1=Math.max(...P.map(p=>p.c[0]));y0=Math.min(...P.map(p=>p.c[1]));y1=Math.max(...P.map(p=>p.c[1]))}else{x0=125.5;x1=130;y0=34;y1=38.3}
